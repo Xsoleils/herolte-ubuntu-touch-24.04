@@ -1,0 +1,382 @@
+From: soleil <soleil@users.noreply.gitlab.com>
+Date: Sun, 6 Dec 2026 21:45:00 +0300
+Subject: [PATCH] usb: gadget: function: f_fs: backport AIO (read_iter/write_iter) support for 3.18
+
+Ubuntu Touch 24.04 (Noble) ships adbd 1:14.0.0+r45 using Linux AIO
+(io_submit) on /dev/usb-ffs/adb/ep* without a synchronous fallback.
+On Linux 3.18.140, fs/aio.c (aio_run_iocb) returns -EINVAL unless
+file_operations defines read_iter/write_iter (or aio_read/aio_write).
+
+Add ordered io_completion_wq, ffs_io_data, ffs_aio_cancel, and
+read_iter/write_iter support in f_fs.c while keeping synchronous
+read/write working via new_sync_read/new_sync_write.
+
+---
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index 5515232..604e607 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -22,6 +22,10 @@
+ #include <linux/pagemap.h>
+ #include <linux/export.h>
+ #include <linux/hid.h>
++#include <linux/aio.h>
++#include <linux/uio.h>
++#include <linux/mmu_context.h>
++#include <linux/workqueue.h>
+ #include <asm/unaligned.h>
+ 
+ #include <linux/usb/composite.h>
+@@ -232,6 +236,7 @@ struct ffs_data {
+ 	 * destroyed by ffs_epfiles_destroy().
+ 	 */
+ 	struct ffs_epfile		*epfiles;
++	struct workqueue_struct		*io_completion_wq;
+ };
+ 
+ /* Reference counter handling */
+@@ -731,6 +736,25 @@ static const struct file_operations ffs_ep0_operations = {
+ 
+ /* "Normal" endpoints operations ********************************************/
+ 
++struct ffs_io_data {
++	bool aio;
++	bool read;
++
++	struct kiocb *kiocb;
++	struct iov_iter data;
++	const void *to_free;
++	char *buf;
++
++	struct mm_struct *mm;
++	struct work_struct work;
++
++	struct ffs_epfile *epfile;
++	struct ffs_ep *ffs_ep;
++	struct usb_ep *ep;
++	struct usb_request *req;
++	struct ffs_data *ffs;
++};
++
+ static void ffs_epfile_io_complete(struct usb_ep *_ep, struct usb_request *req)
+ {
+ 	ENTER();
+@@ -741,14 +765,74 @@ static void ffs_epfile_io_complete(struct usb_ep *_ep, struct usb_request *req)
+ 	}
+ }
+ 
+-static ssize_t ffs_epfile_io(struct file *file,
+-			     char __user *buf, size_t len, int read)
++static void ffs_user_copy_worker(struct work_struct *work)
++{
++	struct ffs_io_data *io_data = container_of(work, struct ffs_io_data,
++						   work);
++	struct usb_ep *ep = io_data->ep;
++	struct usb_request *req = io_data->req;
++	struct ffs_data *ffs = io_data->ffs;
++	struct kiocb *kiocb = io_data->kiocb;
++	ssize_t ret = req->status ? req->status : req->actual;
++
++	if (io_data->read && ret > 0) {
++		size_t n = min_t(size_t, ret, iov_iter_count(&io_data->data));
++
++		use_mm(io_data->mm);
++		if (unlikely(copy_to_iter(io_data->buf, n, &io_data->data) != n))
++			ret = -EFAULT;
++		else
++			ret = n;
++		unuse_mm(io_data->mm);
++	}
++
++	/* Complete kiocb before freeing io_data so ffs_aio_cancel cannot UAF. */
++	aio_complete(kiocb, ret, 0);
++
++	usb_ep_free_request(ep, req);
++	kfree(io_data->to_free);
++	kfree(io_data->buf);
++	kfree(io_data);
++	ffs_data_put(ffs);
++}
++
++static void ffs_epfile_async_io_complete(struct usb_ep *_ep,
++					 struct usb_request *req)
++{
++	struct ffs_io_data *io_data = req->context;
++
++	ENTER();
++	if (likely(io_data))
++		queue_work(io_data->ffs->io_completion_wq, &io_data->work);
++}
++
++static int ffs_aio_cancel(struct kiocb *kiocb)
++{
++	struct ffs_epfile *epfile = kiocb->ki_filp->private_data;
++	struct ffs_io_data *io_data;
++	unsigned long flags;
++	int ret = -EINVAL;
++
++	ENTER();
++
++	spin_lock_irqsave(&epfile->ffs->eps_lock, flags);
++	io_data = kiocb->private;
++	if (likely(io_data && epfile->ep == io_data->ffs_ep &&
++		   io_data->ep && io_data->req))
++		ret = usb_ep_dequeue(io_data->ep, io_data->req);
++	spin_unlock_irqrestore(&epfile->ffs->eps_lock, flags);
++
++	return ret;
++}
++
++static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
+ {
+ 	struct ffs_epfile *epfile = file->private_data;
+-	struct usb_gadget *gadget = epfile->ffs->gadget;
++	struct usb_gadget *gadget;
+ 	struct ffs_ep *ep;
+ 	char *data = NULL;
+-	ssize_t ret, data_len;
++	size_t len = iov_iter_count(&io_data->data);
++	ssize_t ret, data_len = 0;
+ 	int halt;
+ 
+ 	/* Are we still active? */
+@@ -770,10 +854,21 @@ static ssize_t ffs_epfile_io(struct file *file,
+ 			ret = -EINTR;
+ 			goto error;
+ 		}
++
++		if (unlikely(epfile->ffs->state != FFS_ACTIVE)) {
++			ret = -ENODEV;
++			goto error;
++		}
++	}
++
++	gadget = epfile->ffs->gadget;
++	if (unlikely(!gadget)) {
++		ret = -ENODEV;
++		goto error;
+ 	}
+ 
+ 	/* Do we halt? */
+-	halt = !read == !epfile->in;
++	halt = !io_data->read == !epfile->in;
+ 	if (halt && epfile->isoc) {
+ 		ret = -EINVAL;
+ 		goto error;
+@@ -785,18 +880,26 @@ static ssize_t ffs_epfile_io(struct file *file,
+ 		 * Controller may require buffer size to be aligned to
+ 		 * maxpacketsize of an out endpoint.
+ 		 */
+-		data_len = read ? usb_ep_align_maybe(gadget, ep->ep, len) : len;
++		data_len = io_data->read ?
++			usb_ep_align_maybe(gadget, ep->ep, len) : len;
+ 
+ 		data = kmalloc(data_len, GFP_KERNEL);
+ 		if (unlikely(!data))
+ 			return -ENOMEM;
+ 
+-		if (!read && unlikely(copy_from_user(data, buf, len))) {
++		if (!io_data->read &&
++		    unlikely(copy_from_iter(data, len, &io_data->data) != len)) {
+ 			ret = -EFAULT;
+ 			goto error;
+ 		}
+ 	}
+ 
++	/* Register cancel handler before eps_lock to preserve lock ordering. */
++	if (io_data->aio) {
++		io_data->kiocb->private = NULL;
++		kiocb_set_cancel_fn(io_data->kiocb, ffs_aio_cancel);
++	}
++
+ 	/* We will be using request */
+ 	ret = ffs_mutex_lock(&epfile->mutex, file->f_flags & O_NONBLOCK);
+ 	if (unlikely(ret))
+@@ -814,8 +917,8 @@ static ssize_t ffs_epfile_io(struct file *file,
+ 			usb_ep_set_halt(ep->ep);
+ 		spin_unlock_irq(&epfile->ffs->eps_lock);
+ 		ret = -EBADMSG;
+-	} else {
+-		/* Fire the request */
++	} else if (!io_data->aio) {
++		/* Fire synchronous request */
+ 		DECLARE_COMPLETION_ONSTACK(done);
+ 
+ 		struct usb_request *req = ep->req;
+@@ -842,37 +945,119 @@ static ssize_t ffs_epfile_io(struct file *file,
+ 			 * data then user space has space for.
+ 			 */
+ 			ret = ep->status;
+-			if (read && ret > 0) {
++			if (io_data->read && ret > 0) {
+ 				ret = min_t(size_t, ret, len);
+ 
+-				if (unlikely(copy_to_user(buf,
+-					data, ret)))
++				if (unlikely(copy_to_iter(data, ret,
++							  &io_data->data) != ret))
+ 					ret = -EFAULT;
+ 			}
+ 		}
++	} else {
++		/* Fire asynchronous request */
++		struct usb_request *req;
++
++		req = usb_ep_alloc_request(ep->ep, GFP_ATOMIC);
++		if (unlikely(!req)) {
++			spin_unlock_irq(&epfile->ffs->eps_lock);
++			ret = -ENOMEM;
++			goto error_unlock;
++		}
++
++		io_data->buf = data;
++		io_data->epfile = epfile;
++		io_data->ffs_ep = ep;
++		io_data->ep = ep->ep;
++		io_data->req = req;
++		io_data->ffs = epfile->ffs;
++		ffs_data_get(epfile->ffs);
++
++		req->buf = data;
++		req->length = data_len;
++		req->context = io_data;
++		req->complete = ffs_epfile_async_io_complete;
++		io_data->kiocb->private = io_data;
++
++		ret = usb_ep_queue(ep->ep, req, GFP_ATOMIC);
++		if (unlikely(ret < 0)) {
++			io_data->kiocb->private = NULL;
++			spin_unlock_irq(&epfile->ffs->eps_lock);
++			usb_ep_free_request(io_data->ep, req);
++			ffs_data_put(epfile->ffs);
++			goto error_unlock;
++		}
++
++		spin_unlock_irq(&epfile->ffs->eps_lock);
++		mutex_unlock(&epfile->mutex);
++		return -EIOCBQUEUED;
+ 	}
+ 
++error_unlock:
+ 	mutex_unlock(&epfile->mutex);
+ error:
+ 	kfree(data);
+ 	return ret;
+ }
+ 
+-static ssize_t
+-ffs_epfile_write(struct file *file, const char __user *buf, size_t len,
+-		 loff_t *ptr)
++static ssize_t ffs_epfile_rw_iter(struct kiocb *kiocb, struct iov_iter *iter,
++				  bool read)
+ {
++	struct ffs_io_data *p;
++	ssize_t res;
++
+ 	ENTER();
+ 
+-	return ffs_epfile_io(file, (char __user *)buf, len, 0);
++	if (is_sync_kiocb(kiocb)) {
++		struct ffs_io_data io_data = {
++			.aio = false,
++			.read = read,
++			.data = *iter,
++		};
++
++		res = ffs_epfile_io(kiocb->ki_filp, &io_data);
++		*iter = io_data.data;
++		return res;
++	}
++
++	if (unlikely(!iter_is_iovec(iter)))
++		return -EINVAL;
++
++	p = kzalloc(sizeof(*p), GFP_KERNEL);
++	if (unlikely(!p))
++		return -ENOMEM;
++
++	p->to_free = kmemdup(iter->iov, iter->nr_segs * sizeof(*iter->iov),
++			     GFP_KERNEL);
++	if (unlikely(!p->to_free)) {
++		kfree(p);
++		return -ENOMEM;
++	}
++
++	p->aio = true;
++	p->read = read;
++	p->kiocb = kiocb;
++	p->data = *iter;
++	p->data.iov = p->to_free;
++	p->mm = current->mm;
++	INIT_WORK(&p->work, ffs_user_copy_worker);
++
++	res = ffs_epfile_io(kiocb->ki_filp, p);
++	if (res != -EIOCBQUEUED) {
++		kfree(p->to_free);
++		kfree(p);
++	}
++
++	return res;
+ }
+ 
+-static ssize_t
+-ffs_epfile_read(struct file *file, char __user *buf, size_t len, loff_t *ptr)
++static ssize_t ffs_epfile_write_iter(struct kiocb *kiocb, struct iov_iter *from)
+ {
+-	ENTER();
++	return ffs_epfile_rw_iter(kiocb, from, false);
++}
+ 
+-	return ffs_epfile_io(file, buf, len, 1);
++static ssize_t ffs_epfile_read_iter(struct kiocb *kiocb, struct iov_iter *to)
++{
++	return ffs_epfile_rw_iter(kiocb, to, true);
+ }
+ 
+ static int
+@@ -957,8 +1142,10 @@ static const struct file_operations ffs_epfile_operations = {
+ 	.llseek =	no_llseek,
+ 
+ 	.open =		ffs_epfile_open,
+-	.write =	ffs_epfile_write,
+-	.read =		ffs_epfile_read,
++	.write =	new_sync_write,
++	.read =		new_sync_read,
++	.write_iter =	ffs_epfile_write_iter,
++	.read_iter =	ffs_epfile_read_iter,
+ 	.release =	ffs_epfile_release,
+ 	.unlocked_ioctl =	ffs_epfile_ioctl,
+ };
+@@ -1291,6 +1478,8 @@ static void ffs_data_put(struct ffs_data *ffs)
+ 		ffs_data_clear(ffs);
+ 		BUG_ON(waitqueue_active(&ffs->ev.waitq) ||
+ 		       waitqueue_active(&ffs->ep0req_completion.wait));
++		if (ffs->io_completion_wq)
++			destroy_workqueue(ffs->io_completion_wq);
+ 		kfree(ffs->dev_name);
+ 		kfree(ffs);
+ 	}
+@@ -1309,7 +1498,9 @@ static void ffs_data_closed(struct ffs_data *ffs)
+ 			mdelay(20);
+ 			functionfs_closed_callback(ffs);
+ 		}
+-		
++
++		if (ffs->io_completion_wq)
++			flush_workqueue(ffs->io_completion_wq);
+ 		ffs_data_reset(ffs);
+ 	}
+ 
+@@ -1324,6 +1515,12 @@ static struct ffs_data *ffs_data_new(void)
+ 
+ 	ENTER();
+ 
++	ffs->io_completion_wq = alloc_ordered_workqueue("ffs_io_completion", 0);
++	if (unlikely(!ffs->io_completion_wq)) {
++		kfree(ffs);
++		return NULL;
++	}
++
+ 	atomic_set(&ffs->ref, 1);
+ 	atomic_set(&ffs->opened, 0);
+ 	ffs->state = FFS_READ_DESCRIPTORS;

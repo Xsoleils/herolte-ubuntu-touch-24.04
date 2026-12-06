@@ -1,0 +1,67 @@
+name: Compile-Verify herolte 3.18 Kernel (f_fs AIO Backport)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-herolte-kernel:
+    runs-on: ubuntu-22.04
+    container:
+      image: ubuntu:20.04
+    steps:
+      - name: Install Halium 11 kernel build dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            bc bison build-essential ca-certificates cpio curl flex \
+            git kmod libssl-dev libtinfo5 python2 unzip wget xz-utils
+          ln -sf /usr/bin/python2.7 /usr/bin/python
+
+      - name: Checkout QA & patch repository
+        uses: actions/checkout@v4
+
+      - name: Clone kernel-samsung-universal8890 and apply AIO patch
+        run: |
+          mkdir -p /tmp/work/out "${GITHUB_WORKSPACE}/ci-artifacts"
+          git clone --depth=1 -b halium-11.0-4.2-bt-focal \
+            https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890.git \
+            /tmp/work/kernel
+          git -C /tmp/work/kernel apply --check "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
+          git -C /tmp/work/kernel apply "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
+          git -C /tmp/work/kernel diff --stat
+
+      - name: Clone GCC 4.9 Android toolchains (matching Halium 11 CI)
+        run: |
+          git clone --depth=1 -b pie-gsi \
+            https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9 \
+            /tmp/work/aarch64-linux-android-4.9
+          git clone --depth=1 -b pie-gsi \
+            https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9 \
+            /tmp/work/arm-linux-androideabi-4.9
+
+      - name: Compile exynos8890-herolte_defconfig, gadget android.o, and Image
+        run: |
+          set -o pipefail
+          export ARCH=arm64
+          export CROSS_COMPILE=aarch64-linux-android-
+          export CROSS_COMPILE_ARM32=arm-linux-androideabi-
+          export PATH="/tmp/work/aarch64-linux-android-4.9/bin:/tmp/work/arm-linux-androideabi-4.9/bin:${PATH}"
+
+          cd /tmp/work/kernel
+          make O=/tmp/work/out exynos8890-herolte_defconfig
+          echo "=== Verifying USB Gadget (f_fs.c via android.o) ==="
+          make O=/tmp/work/out -j"$(nproc)" drivers/usb/gadget/android.o 2>&1 | tee "${GITHUB_WORKSPACE}/ci-artifacts/gadget_build.log"
+          echo "=== Building full kernel Image ==="
+          make O=/tmp/work/out -j"$(nproc)" Image 2>&1 | tee "${GITHUB_WORKSPACE}/ci-artifacts/kernel_build.log"
+          cp -f /tmp/work/out/arch/arm64/boot/Image "${GITHUB_WORKSPACE}/ci-artifacts/Image"
+          ls -lh "${GITHUB_WORKSPACE}/ci-artifacts/Image" /tmp/work/out/drivers/usb/gadget/android.o
+
+      - name: Upload compiled herolte Image and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: herolte-kernel-aio-image
+          path: ci-artifacts/
+          if-no-files-found: warn
