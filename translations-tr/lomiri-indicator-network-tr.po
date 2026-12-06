@@ -1,0 +1,351 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-indicator-network\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-06 20:05+0300\n"
+"Last-Translator: soleil <soleil@users.noreply.gitlab.com>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri-indicator-network/tr/>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "(automatic)"
+msgstr "(otomatik)"
+
+msgid "0"
+msgstr "0"
+
+msgid "1"
+msgstr "1"
+
+msgid "128-bit (most secure)"
+msgstr "128-bit (en güvenli)"
+
+msgid "40-bit (less secure)"
+msgstr "40-bit (daha az güvenli)"
+
+msgid "AES-128-CBC"
+msgstr "AES-128-CBC"
+
+msgid "AES-128-CBC-HMAC-SHA1"
+msgstr "AES-128-CBC-HMAC-SHA1"
+
+msgid "AES-192-CBC"
+msgstr "AES-192-CBC"
+
+msgid "AES-256-CBC"
+msgstr "AES-256-CBC"
+
+msgid "AES-256-CBC-HMAC-SHA1"
+msgstr "AES-256-CBC-HMAC-SHA1"
+
+msgid "Accept"
+msgstr "Kabul et"
+
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+msgid "All available (default)"
+msgstr "Tümü kullanılabilir (varsayılan)"
+
+msgid "Allow BSD data compression"
+msgstr "BSD veri sıkıştırmasına izin ver"
+
+msgid "Allow Deflate data compression"
+msgstr "Deflate veri sıkıştırmasına izin ver"
+
+msgid "Allow stateful encryption"
+msgstr "Durumlu şifrelemeye izin ver"
+
+msgid "Authentication"
+msgstr "Kimlik doğrulama"
+
+msgid "Authentication methods"
+msgstr "Kimlik doğrulama yöntemleri"
+
+msgid "CA certificate:"
+msgstr "CA sertifikası:"
+
+msgid "CAMELLIA-128-CBC"
+msgstr "CAMELLIA-128-CBC"
+
+msgid "CAMELLIA-192-CBC"
+msgstr "CAMELLIA-192-CBC"
+
+msgid "CAMELLIA-256-CBC"
+msgstr "CAMELLIA-256-CBC"
+
+msgid "CAST5-CBC"
+msgstr "CAST5-CBC"
+
+msgid "CHAP"
+msgstr "CHAP"
+
+msgid "Certificates (TLS)"
+msgstr "Sertifikalar (TLS)"
+
+msgid "Cipher:"
+msgstr "Şifreleyici:"
+
+msgid "Client"
+msgstr "İstemci"
+
+msgid "Compression"
+msgstr "Sıkıştırma"
+
+msgid "DES-CBC"
+msgstr "DES-CBC"
+
+msgid "DES-EDE-CBC"
+msgstr "DES-EDE-CBC"
+
+msgid "DES-EDE3-CBC"
+msgstr "DES-EDE3-CBC"
+
+msgid "DESX-CBC"
+msgstr "DESX-CBC"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Delete configuration"
+msgstr "Yapılandırmayı sil"
+
+msgid "Echo"
+msgstr "Yankı"
+
+msgid "Editing: %1"
+msgstr "Düzenlenen: %1"
+
+msgid "Failed to enable hotspot"
+msgstr "Taşınabilir Wi-Fi Hotspot etkinleştirilemedi"
+
+msgid "Gateway:"
+msgstr "Ağ geçidi:"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "HMAC authentication:"
+msgstr "HMAC kimlik doğrulaması:"
+
+msgid "HTTP"
+msgstr "HTTP"
+
+msgid "ID:"
+msgstr "Kimlik:"
+
+msgid "Key direction:"
+msgstr "Anahtar yönü:"
+
+msgid "Key file:"
+msgstr "Anahtar dosyası:"
+
+msgid "Key password:"
+msgstr "Anahtar parolası:"
+
+msgid "Local IP:"
+msgstr "Yerel IP:"
+
+msgid "MD-5"
+msgstr "MD-5"
+
+msgid "MSCHAP"
+msgstr "MSCHAP"
+
+msgid "MSCHAPv2"
+msgstr "MSCHAPv2"
+
+msgid "NT Domain:"
+msgstr "NT Etki Alanı:"
+
+msgid "Networking Status"
+msgstr "Ağ Durumu"
+
+msgid "No VPN connections"
+msgstr "VPN bağlantısı yok"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Not required"
+msgstr "Gerekli değil"
+
+msgid "Only use connection for VPN resources"
+msgstr "Bağlantıyı yalnızca VPN kaynakları için kullan"
+
+msgid "OpenVPN"
+msgstr "OpenVPN"
+
+msgid "PPTP"
+msgstr "PPTP"
+
+msgid "Password with certificates (TLS)"
+msgstr "Sertifikalı parola (TLS)"
+
+msgid "Peer certificate TLS type:"
+msgstr "Eş sertifika TLS türü:"
+
+msgid "Port:"
+msgstr "Bağlantı noktası:"
+
+msgid "Private key:"
+msgstr "Özel anahtar:"
+
+msgid "Proxies"
+msgstr "Vekil sunucular"
+
+msgid "Proxy password:"
+msgstr "Vekil sunucu parolası:"
+
+msgid "Proxy type:"
+msgstr "Vekil sunucu türü:"
+
+msgid "Proxy username:"
+msgstr "Vekil sunucu kullanıcı adı:"
+
+msgid "RC2-40-CBC"
+msgstr "RC2-40-CBC"
+
+msgid "RC2-CBC"
+msgstr "RC2-CBC"
+
+msgid "RIPEMD-160"
+msgstr "RIPEMD-160"
+
+msgid "RSA MD-4"
+msgstr "RSA MD-4"
+
+msgid "Randomize remote hosts"
+msgstr "Uzak sunucuları rastgele seç"
+
+msgid "Remote IP:"
+msgstr "Uzak IP:"
+
+msgid "Remote:"
+msgstr "Uzak sunucu:"
+
+msgid "Restrict tunnel TCP MSS"
+msgstr "Tünel TCP MSS'sini kısıtla"
+
+msgid "Retry indefinitely:"
+msgstr "Süresiz yeniden dene:"
+
+msgid "SEED-CBC"
+msgstr "SEED-CBC"
+
+msgid "SHA-1"
+msgstr "SHA-1"
+
+msgid "SHA-224"
+msgstr "SHA-224"
+
+msgid "SHA-256"
+msgstr "SHA-256"
+
+msgid "SHA-384"
+msgstr "SHA-384"
+
+msgid "SHA-512"
+msgstr "SHA-512"
+
+msgid "SOCKS"
+msgstr "SOCKS"
+
+msgid "Send PPP echo packets"
+msgstr "PPP yankı paketleri gönder"
+
+msgid "Server"
+msgstr "Sunucu"
+
+msgid "Server address:"
+msgstr "Sunucu adresi:"
+
+msgid "Static key"
+msgstr "Statik anahtar"
+
+msgid "Static key:"
+msgstr "Statik anahtar:"
+
+msgid "Subject match:"
+msgstr "Konu eşleşmesi:"
+
+msgid "TAP"
+msgstr "TAP"
+
+msgid "TLS"
+msgstr "TLS"
+
+msgid "TLS authentication:"
+msgstr "TLS kimlik doğrulaması:"
+
+msgid "TUN"
+msgstr "TUN"
+
+msgid "The VPN connection '%1' failed because of invalid VPN secrets."
+msgstr "'%1' VPN bağlantısı geçersiz VPN gizli bilgileri nedeniyle başarısız oldu."
+
+msgid "The VPN connection '%1' failed because the VPN service did not start in time."
+msgstr "'%1' VPN bağlantısı VPN hizmeti zamanında başlamadığı için başarısız oldu."
+
+msgid "The VPN connection '%1' failed because the VPN service failed to start."
+msgstr "'%1' VPN bağlantısı VPN hizmeti başlatılamadığı için başarısız oldu."
+
+msgid "The VPN connection '%1' failed because the VPN service returned invalid configuration."
+msgstr "'%1' VPN bağlantısı VPN hizmeti geçersiz yapılandırma döndürdüğü için başarısız oldu."
+
+msgid "The VPN connection '%1' failed because there were no valid VPN secrets."
+msgstr "'%1' VPN bağlantısı geçerli VPN gizli bilgileri olmadığı için başarısız oldu."
+
+msgid "Type:"
+msgstr "Tür:"
+
+msgid "Use LZO data compression"
+msgstr "LZO veri sıkıştırması kullan"
+
+msgid "Use Point-to-Point encryption"
+msgstr "Noktadan Noktaya şifreleme kullan"
+
+msgid "Use TCP header compression"
+msgstr "TCP başlık sıkıştırması kullan"
+
+msgid "Use a TCP connection"
+msgstr "TCP bağlantısı kullan"
+
+msgid "Use additional TLS authentication:"
+msgstr "Ek TLS kimlik doğrulaması kullan:"
+
+msgid "Use cipher key size:"
+msgstr "Şifreleyici anahtar boyutunu kullan:"
+
+msgid "Use custom UDP fragment size:"
+msgstr "Özel UDP parça boyutu kullan:"
+
+msgid "Use custom gateway port:"
+msgstr "Özel ağ geçidi bağlantı noktası kullan:"
+
+msgid "Use custom tunnel MTU:"
+msgstr "Özel tünel MTU'su kullan:"
+
+msgid "Use custom virtual device type:"
+msgstr "Özel sanal aygıt türü kullan:"
+
+msgid "Use renegotiation interval:"
+msgstr "Yeniden anlaşma aralığı kullan:"
+
+msgid "User certificate:"
+msgstr "Kullanıcı sertifikası:"
+
+msgid "User name:"
+msgstr "Kullanıcı adı:"
+
+msgid "VPN configurations"
+msgstr "VPN yapılandırmaları"
+
+msgid "Verify peer certificate:"
+msgstr "Eş sertifikasını doğrula:"
+
+msgid "and name:"
+msgstr "ve ad:"

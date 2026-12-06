@@ -1,0 +1,151 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-06 20:05+0300\n"
+"Last-Translator: soleil <soleil@users.noreply.gitlab.com>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri/tr/>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "%1 until full"
+msgstr "Dolmasına %1 kaldı"
+
+msgid "%1, %2 until full"
+msgstr "%1, dolmasına %2 kaldı"
+
+msgid "Application for testing the Indicators system"
+msgstr "Göstergeler sistemini test etme uygulaması"
+
+msgid "Component"
+msgstr "Bileşen"
+
+msgid "Composite"
+msgstr "Kompozit"
+
+msgid "Ctrl + Alt + T"
+msgstr "Ctrl + Alt + T"
+
+msgid "DVI"
+msgstr "DVI"
+
+msgid "DisplayPort"
+msgstr "DisplayPort"
+
+msgid "Enter at least 4 numbers to setup your passcode"
+msgstr "Şifrenizi ayarlamak için en az 4 rakam girin"
+
+msgid "Enter passcode to unlock"
+msgstr "Kilidi açmak için şifreyi girin"
+
+msgid "Enter passphrase to unlock"
+msgstr "Kilidi açmak için parolayı girin"
+
+msgid "Failed to authenticate"
+msgstr "Kimlik doğrulama başarısız"
+
+msgid "Find more settings in the system settings."
+msgstr "Sistem ayarlarında daha fazla ayar bulun."
+
+msgid "Fully charged"
+msgstr "Tamamen şarj oldu"
+
+msgid "Guest Session"
+msgstr "Misafir Oturumu"
+
+msgid "HDMI"
+msgstr "HDMI"
+
+msgid "Indicators Client"
+msgstr "Göstergeler İstemcisi"
+
+msgid "Internal"
+msgstr "Dahili"
+
+msgid "Invalid password, please try again"
+msgstr "Geçersiz parola, lütfen tekrar deneyin"
+
+msgid "Login"
+msgstr "Oturum Aç"
+
+msgid "Lomiri"
+msgstr "Lomiri"
+
+msgid "Lomiri Greeter"
+msgstr "Lomiri Karşılayıcı"
+
+msgid "Long swipe from the left edge to open the Application Drawer"
+msgstr "Uygulama Çekmecesini açmak için sol kenardan uzun kaydırın"
+
+msgid "New message"
+msgstr "Yeni ileti"
+
+msgid "No running apps"
+msgstr "Çalışan uygulama yok"
+
+msgid "Opens the Application Drawer."
+msgstr "Uygulama Çekmecesini açar."
+
+msgid "Passcode must be at least 4 characters long"
+msgstr "Şifre en az 4 karakter uzunluğunda olmalıdır"
+
+msgid "S-Video"
+msgstr "S-Video"
+
+msgid "Screenshot"
+msgstr "Ekran görüntüsü"
+
+msgid "Starts the Terminal application."
+msgstr "Uçbirim uygulamasını başlatır."
+
+msgid "Super + 1 to 0"
+msgstr "Super + 1 ila 0"
+
+msgid "Super + A"
+msgstr "Super + A"
+
+msgid "Swipe with two fingers to scroll."
+msgstr "Kaydırmak için iki parmakla sürükleyin."
+
+msgid "TV"
+msgstr "TV"
+
+msgid "Takes a screenshot of the current window."
+msgstr "Geçerli pencerenin ekran görüntüsünü alır."
+
+msgid "Tap left button to click."
+msgstr "Tıklamak için sol düğmeye dokunun."
+
+msgid "Tap right button to right click."
+msgstr "Sağ tıklamak için sağ düğmeye dokunun."
+
+msgid "The converged Lomiri shell"
+msgstr "Yakınsak Lomiri kabuğu"
+
+msgid "The converged Lomiri shell's Greeter"
+msgstr "Yakınsak Lomiri kabuğunun Karşılayıcısı"
+
+msgid "Unknown"
+msgstr "Bilinmeyen"
+
+msgid "VGA"
+msgstr "VGA"
+
+msgid "Virtual"
+msgstr "Sanal"
+
+msgid "We will make sure your device is ready to use %1 %2"
+msgstr "Cihazınızın %1 %2 kullanımına hazır olmasını sağlayacağız"
+
+msgid "Welcome to %1"
+msgstr "%1 sistemine hoş geldiniz"
+
+msgid "Welcome to %1 %2"
+msgstr "%1 %2 sistemine hoş geldiniz"
+
+msgctxt "string identifying name of the update"
+msgid "Ubuntu Touch system"
+msgstr "Ubuntu Touch sistemi"

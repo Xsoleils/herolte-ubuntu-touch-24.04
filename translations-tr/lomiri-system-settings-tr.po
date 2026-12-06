@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-system-settings\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-06 20:05+0300\n"
+"Last-Translator: soleil <soleil@users.noreply.gitlab.com>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri-system-settings/tr/>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "About encryption on your device:"
+msgstr "Cihazınızdaki şifreleme hakkında:"
+
+msgid "Calendar"
+msgstr "Takvim"
+
+msgid "Calendar reminder sound:"
+msgstr "Takvim hatırlatma sesi:"
+
+msgid "Calendar sound"
+msgstr "Takvim sesi"
+
+msgid "Charging only"
+msgstr "Yalnızca şarj"
+
+msgid "Cleanup failed. This might indicate that migration has succeeded. Please reboot the device."
+msgstr "Temizleme başarısız oldu. Bu, geçişin başarılı olduğunu gösterebilir. Lütfen cihazı yeniden başlatın."
+
+msgid "Custom sounds"
+msgstr "Özel sesler"
+
+msgid "Disabling autologin failed. Please report this incident to the developers."
+msgstr "Otomatik girişi devre dışı bırakma başarısız oldu. Lütfen bu durumu geliştiricilere bildirin."
+
+msgid "Enable dark mode for apps"
+msgstr "Uygulamalar için koyu kipi etkinleştir"
+
+msgid "Enable dark mode for the environment"
+msgstr "Sistem ortamı için koyu kipi etkinleştir"
+
+msgid "Encrypt device"
+msgstr "Cihazı şifrele"
+
+msgid "Encrypting device, please don't close this window."
+msgstr "Cihaz şifreleniyor, lütfen bu pencereyi kapatmayın."
+
+msgid "Encryption (Experimental)"
+msgstr "Şifreleme (Deneysel)"
+
+msgid "Encryption failed. Please try again later."
+msgstr "Şifreleme başarısız oldu. Lütfen daha sonra tekrar deneyin."
+
+msgid "Encryption is enabled."
+msgstr "Şifreleme etkin."
+
+msgid "Ending phase failed. Please reboot the device manually."
+msgstr "Sonlandırma aşaması başarısız oldu. Lütfen cihazı elle yeniden başlatın."
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Events"
+msgstr "Etkinlikler"
+
+msgid "File transfer"
+msgstr "Dosya aktarımı"
+
+msgid "Gateway"
+msgstr "Ağ geçidi"
+
+msgid "Include alarms"
+msgstr "Alarmları dahil et"
+
+msgid "Migration failed. Please make available space by removing old files and try again."
+msgstr "Geçiş başarısız oldu. Lütfen eski dosyaları silerek yer açın ve tekrar deneyin."
+
+msgid "Netmask"
+msgstr "Ağ maskesi"
+
+msgid "On desktop mode:"
+msgstr "Masaüstü kipinde:"
+
+msgid "PIN or password"
+msgstr "PIN veya parola"
+
+msgid "Please enter your PIN or password to continue"
+msgstr "Devam etmek için lütfen PIN kodunuzu veya parolanızı girin"
+
+msgid "Press to show"
+msgstr "Göstermek için basın"
+
+msgid "Setup failed, please try again later."
+msgstr "Kurulum başarısız oldu, lütfen daha sonra tekrar deneyin."
+
+msgid "Show in indicator:"
+msgstr "Göstergede göster:"
+
+msgid "Show week numbers"
+msgstr "Hafta numaralarını göster"
+
+msgid "Storage is low. Please make available space by removing unnecessary files and try again."
+msgstr "Depolama alanı az. Lütfen gereksiz dosyaları silerek yer açın ve tekrar deneyin."
+
+msgid "System information"
+msgstr "Sistem bilgileri"
+
+msgid "System sounds"
+msgstr "Sistem sesleri"
+
+msgid "USB"
+msgstr "USB"
+
+msgid "USB tethering"
+msgstr "USB internet paylaşımı"
+
+msgid "Use USB for:"
+msgstr "USB kullanım amacı:"
+
+msgid "Use the \"+\" button to import new sound"
+msgstr "Yeni ses içe aktarmak için \"+\" düğmesini kullanın"
+
+msgid "WPA3 Personal"
+msgstr "WPA3 Kişisel"
+
+msgid "adb"
+msgstr "adb"
+
+msgid "charging"
+msgstr "şarj"
+
+msgid "mtp"
+msgstr "mtp"
+
+msgid "rndis"
+msgstr "rndis"
+
+msgid "system"
+msgstr "sistem"
+
+msgid "usb"
+msgstr "usb"
+
+msgid "• Data will be migrated to encrypted storage. The device needs some free space for this migration. "
+msgstr "• Veriler şifrelenmiş depolama alanına taşınacaktır. Cihazın bu geçiş için biraz boş alana ihtiyacı vardır. "
+
+msgid "• Encryption protects against access to phone data when the phone is connected to a PC or other device."
+msgstr "• Şifreleme, telefon bir bilgisayara veya başka bir cihaza bağlandığında telefon verilerine erişime karşı koruma sağlar."
+
+msgid "• This device generation doesn't support encryption and container technologies with user data access at the same time. "
+msgstr "• Bu cihaz nesli, şifreleme ile kullanıcı verilerine erişen konteyner teknolojilerini aynı anda desteklemiyor. "
+
+msgid "%1 will be filled with the SSID of the wifi network"
+msgid_plural "Connect to %1"
+msgstr[0] "%1 ağına bağlan"
+msgstr[1] "%1 ağına bağlan"

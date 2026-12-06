@@ -1,0 +1,84 @@
+From 4ebb51adb6a5c4859f95ed852abf1a87fea01d9e Mon Sep 17 00:00:00 2001
+From: soleil <soleil@users.noreply.gitlab.com>
+Date: Sun, 6 Dec 2026 20:04:23 +0300
+Subject: [PATCH] Fix Ubuntu 24.04 udev Android IDs and Python 3.12
+ SyntaxWarning
+
+---
+ .../usr/lib/udev/rules.d/70-exynos8890.rules  | 20 +++++++++----------
+ .../device-hacks.d/hciattach_manager_udev.py  |  2 +-
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules b/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules
+index e81eb0a..62ae4f1 100644
+--- a/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules
++++ b/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules
+@@ -1,14 +1,14 @@
+ ACTION=="add", KERNEL=="mali0", OWNER="system", GROUP="system", MODE="0666"
+ ACTION=="add", KERNEL=="ion", OWNER="system", GROUP="system", MODE="0666"
+-ACTION=="add", KERNEL=="ump", OWNER="system", GROUP="graphics", MODE="0666"
+-ACTION=="add", KERNEL=="exynos-mem", OWNER="system", GROUP="graphics", MODE="0660"
++ACTION=="add", KERNEL=="ump", OWNER="system", GROUP="android_graphics", MODE="0666"
++ACTION=="add", KERNEL=="exynos-mem", OWNER="system", GROUP="android_graphics", MODE="0660"
+ ACTION=="add", KERNEL=="video0", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video1", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video2", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video3", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video20", OWNER="root", GROUP="root", MODE="0600"
+-ACTION=="add", KERNEL=="media0", OWNER="system", GROUP="camera", MODE="0660"
+-ACTION=="add", KERNEL=="media1", OWNER="system", GROUP="graphics", MODE="0660"
++ACTION=="add", KERNEL=="media0", OWNER="system", GROUP="1006", MODE="0660"
++ACTION=="add", KERNEL=="media1", OWNER="system", GROUP="android_graphics", MODE="0660"
+ ACTION=="add", KERNEL=="v4l-subdev0", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="v4l-subdev1", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="v4l-subdev2", OWNER="root", GROUP="root", MODE="0600"
+@@ -41,10 +41,10 @@ ACTION=="add", KERNEL=="video30", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video31", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video50", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video51", OWNER="root", GROUP="root", MODE="0600"
+-ACTION=="add", KERNEL=="m2m1shot_scaler0", OWNER="mediacodec", GROUP="graphics", MODE="0660"
+-ACTION=="add", KERNEL=="m2m1shot_scaler1", OWNER="cameraserver", GROUP="cameraserver", MODE="0660"
++ACTION=="add", KERNEL=="m2m1shot_scaler0", OWNER="1046", GROUP="android_graphics", MODE="0660"
++ACTION=="add", KERNEL=="m2m1shot_scaler1", OWNER="1047", GROUP="1047", MODE="0660"
+ ACTION=="add", KERNEL=="video55", OWNER="root", GROUP="root", MODE="0600"
+-ACTION=="add", KERNEL=="fimg2d", OWNER="system", GROUP="graphics", MODE="0666"
++ACTION=="add", KERNEL=="fimg2d", OWNER="system", GROUP="android_graphics", MODE="0666"
+ ACTION=="add", KERNEL=="i2c-2", OWNER="system", GROUP="system", MODE="0660"
+ ACTION=="add", KERNEL=="HPD", OWNER="system", GROUP="system", MODE="0660"
+ ACTION=="add", KERNEL=="video6", OWNER="root", GROUP="root", MODE="0600"
+@@ -99,8 +99,8 @@ ACTION=="add", KERNEL=="video224", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video225", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video227", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="video231", OWNER="root", GROUP="root", MODE="0600"
+-ACTION=="add", KERNEL=="media2", OWNER="media", GROUP="media", MODE="0660"
+-ACTION=="add", KERNEL=="m2m1shot_jpeg", OWNER="media", GROUP="media", MODE="0660"
++ACTION=="add", KERNEL=="media2", OWNER="1013", GROUP="android_media", MODE="0660"
++ACTION=="add", KERNEL=="m2m1shot_jpeg", OWNER="1013", GROUP="android_media", MODE="0660"
+ ACTION=="add", KERNEL=="video12", OWNER="root", GROUP="root", MODE="0600"
+ ACTION=="add", KERNEL=="seiren", OWNER="system", GROUP="audio", MODE="0660"
+ ACTION=="add", KERNEL=="umts_dm0", OWNER="radio", GROUP="radio", MODE="0660"
+@@ -112,7 +112,7 @@ ACTION=="add", KERNEL=="umts_rfs0", OWNER="radio", GROUP="radio", MODE="0660"
+ ACTION=="add", KERNEL=="block/platform/155a0000.ufs/by-name/RADIO", OWNER="system", GROUP="radio", MODE="0660"
+ ACTION=="add", KERNEL=="block/platform/155a0000.ufs/by-name/CP_DEBUG", OWNER="radio", GROUP="system", MODE="0660"
+ ACTION=="add", KERNEL=="umts*", OWNER="system", GROUP="radio", MODE="0660"
+-ACTION=="add", KERNEL=="umts_csd", OWNER="system", GROUP="loop_radio", MODE="0660"
++ACTION=="add", KERNEL=="umts_csd", OWNER="system", GROUP="1030", MODE="0660"
+ ACTION=="add", KERNEL=="smd4", OWNER="system", GROUP="radio", MODE="0660"
+ ACTION=="add", KERNEL=="input/event*", OWNER="system", GROUP="input", MODE="0660"
+ ACTION=="add", KERNEL=="ssp_sensorhub", OWNER="system", GROUP="system", MODE="0660"
+diff --git a/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py b/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py
+index bd3540c..e153205 100644
+--- a/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py
++++ b/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py
+@@ -169,7 +169,7 @@ else:
+ 		start_hciattach()
+ 
+ udev_monitor_process = subprocess.Popen(["udevadm", "monitor", "-k", "-s", "rfkill"], stdout=subprocess.PIPE)
+-pattern = re.compile("^KERNEL\[.+\]\s*change\s*/devices/bluetooth/rfkill/{0}\s*\(rfkill\).*$".format(rfkill_id))
++pattern = re.compile(r"^KERNEL\[.+\]\s*change\s*/devices/bluetooth/rfkill/{0}\s*\(rfkill\).*$".format(rfkill_id))
+ while True:
+ 	line = udev_monitor_process.stdout.readline().decode("utf-8")
+ 	rfkill_ignore_lock.acquire()
+-- 
+2.56.1.windows.1
+

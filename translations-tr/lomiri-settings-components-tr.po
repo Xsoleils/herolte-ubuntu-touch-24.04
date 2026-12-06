@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-settings-components\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-06 20:05+0300\n"
+"Last-Translator: soleil <soleil@users.noreply.gitlab.com>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/lomiri/lomiri-settings-components/tr/>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgctxt "%1=month name, %2=4-digit year"
+msgid "%1 %2"
+msgstr "%1 %2"
+
+msgid "128-bit (most secure)"
+msgstr "128-bit (en güvenli)"
+
+msgid "40-bit (less secure)"
+msgstr "40-bit (daha az güvenli)"
+
+msgid "Accept"
+msgstr "Kabul et"
+
+msgid "Add fingerprint"
+msgstr "Parmak izi ekle"
+
+msgid "All Available (Default)"
+msgstr "Tümü Kullanılabilir (Varsayılan)"
+
+msgid "All done!"
+msgstr "Hepsi tamamlandı!"
+
+msgid "All network connections"
+msgstr "Tüm ağ bağlantıları"
+
+msgid "Allow BSD data compression"
+msgstr "BSD veri sıkıştırmasına izin ver"
+
+msgid "Allow Deflate data compression"
+msgstr "Deflate veri sıkıştırmasına izin ver"
+
+msgid "Allow stateful encryption"
+msgstr "Durumlu şifrelemeye izin ver"
+
+msgid "Are you sure you want to forget all stored fingerprints?"
+msgstr "Kayıtlı tüm parmak izlerini unutmak istediğinizden emin misiniz?"
+
+msgid "Authentication methods:"
+msgstr "Kimlik doğrulama yöntemleri:"
+
+msgid "Authentication type:"
+msgstr "Kimlik doğrulama türü:"
+
+msgid "CA certificate:"
+msgstr "CA sertifikası:"
+
+msgid "Certificates (TLS)"
+msgstr "Sertifikalar (TLS)"
+
+msgid "Choose Certificate…"
+msgstr "Sertifika Seç…"
+
+msgid "Choose Key…"
+msgstr "Anahtar Seç…"
+
+msgid "Choose…"
+msgstr "Seç…"
+
+msgid "Cipher:"
+msgstr "Şifreleyici:"
+
+msgid "Client"
+msgstr "İstemci"
+
+msgid "Client certificate:"
+msgstr "İstemci sertifikası:"
+
+msgid "Compress data"
+msgstr "Veriyi sıkıştır"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Delete Fingerprint"
+msgstr "Parmak İzini Sil"
+
+msgid "Delete configuration"
+msgstr "Yapılandırmayı sil"
+
+msgid "Details: %1"
+msgstr "Ayrıntılar: %1"
+
+msgid "Finger %1"
+msgstr "Parmak %1"
+
+msgid "Fingerprint Name"
+msgstr "Parmak İzi Adı"
+
+msgid "HMAC authentication:"
+msgstr "HMAC kimlik doğrulaması:"
+
+msgid "If you install it:"
+msgstr "Eğer bunu kurarsanız:"
+
+msgid "Install"
+msgstr "Kur"
+
+msgid "It does not provide a certificate. The VPN provider could be impersonated."
+msgstr "Bir sertifika sağlamıyor. VPN sağlayıcısı taklit edilebilir."
+
+msgid "Its own network"
+msgstr "Kendi ağı"
+
+msgid "Keep your finger on the reader for longer."
+msgstr "Parmağınızı okuyucunun üzerinde daha uzun süre tutun."
+
+msgid "Key direction:"
+msgstr "Anahtar yönü:"
+
+msgid "Key password:"
+msgstr "Anahtar parolası:"
+
+msgid "Local IP:"
+msgstr "Yerel IP:"
+
+msgid "Message"
+msgstr "İleti"
+
+msgid "NT Domain:"
+msgstr "NT Etki Alanı:"
+
+msgid "Next"
+msgstr "İleri"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Passcode required"
+msgstr "Şifre gerekli"
+
+msgid "Password with certificates (TLS)"
+msgstr "Sertifikalı parola (TLS)"
+
+msgid "Peer certificate TLS type:"
+msgstr "Eş sertifika TLS türü:"
+
+msgid "Port:"
+msgstr "Bağlantı noktası:"
+
+msgid "Private key:"
+msgstr "Özel anahtar:"
+
+msgid "Protocol:"
+msgstr "Protokol:"
+
+msgid "Remote IP:"
+msgstr "Uzak IP:"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Remove All…"
+msgstr "Tümünü Kaldır…"
+
+msgid "Roaming"
+msgstr "Dolaşım"
+
+msgid "Send PPP echo packets"
+msgstr "PPP yankı paketleri gönder"
+
+msgid "Server"
+msgstr "Sunucu"
+
+msgid "Server:"
+msgstr "Sunucu:"
+
+msgid "Set Passcode…"
+msgstr "Şifre Belirle…"
+
+msgid "Set up VPN"
+msgstr "VPN Kur"
+
+msgid "Sorry, the fingerprint could not be deleted."
+msgstr "Üzgünüz, parmak izi silinemedi."
+
+msgid "Sorry, the reader doesn’t seem to be working."
+msgstr "Üzgünüz, okuyucu çalışmıyor gibi görünüyor."
+
+msgid "Static key"
+msgstr "Statik anahtar"
+
+msgid "Static key:"
+msgstr "Statik anahtar:"
+
+msgid "Swipe your finger over the reader."
+msgstr "Parmağınızı okuyucu üzerinde kaydırın."
+
+msgid "TLS key:"
+msgstr "TLS anahtarı:"
+
+msgid "Tap your finger repeatedly on the reader."
+msgstr "Parmağınızı okuyucuya art arda dokundurun."
+
+msgid "The DNS provider can see which Web sites and other services you use."
+msgstr "DNS sağlayıcısı hangi web sitelerini ve diğer hizmetleri kullandığınızı görebilir."
+
+msgid "The DNS provider can see which Web sites and other services you use. "
+msgstr "DNS sağlayıcısı hangi web sitelerini ve diğer hizmetleri kullandığınızı görebilir. "
+
+msgid "The VPN provider can see or modify your Internet traffic."
+msgstr "VPN sağlayıcısı internet trafiğinizi görebilir veya değiştirebilir."
+
+msgid "The certificate has expired."
+msgstr "Sertifikanın süresi dolmuş."
+
+msgid "The certificate is blacklisted."
+msgstr "Sertifika kara listeye alınmış."
+
+msgid "The certificate is empty."
+msgstr "Sertifika boş."
+
+msgid "The certificate is self signed."
+msgstr "Sertifika kendinden imzalı."
+
+msgid "The certificate was not found."
+msgstr "Sertifika bulunamadı."
+
+msgid "The server certificate is not valid. The VPN provider may be being impersonated."
+msgstr "Sunucu sertifikası geçerli değil. VPN sağlayıcısı taklit ediliyor olabilir."
+
+msgid "This VPN configuration is not installed."
+msgstr "Bu VPN yapılandırması kurulu değil."
+
+msgid "This VPN is not safe to use."
+msgstr "Bu VPN'in kullanımı güvenli değil."
+
+msgid "This VPN is set up, but not in use now."
+msgstr "Bu VPN kuruldu, ancak şu anda kullanımda değil."
+
+msgid "Type:"
+msgstr "Tür:"
+
+msgid "Unlock SIM"
+msgstr "SIM Kilidini Aç"
+
+msgid "Use Point-to-Point encryption"
+msgstr "Noktadan Noktaya şifreleme kullan"
+
+msgid "Use TCP Header compression"
+msgstr "TCP Başlık sıkıştırması kullan"
+
+msgid "Use additional TLS authentication:"
+msgstr "Ek TLS kimlik doğrulaması kullan:"
+
+msgid "Use custom gateway port"
+msgstr "Özel ağ geçidi bağlantı noktası kullan"
+
+msgid "Use this VPN for:"
+msgstr "Bu VPN'i şunun için kullan:"
+
+msgid "User:"
+msgstr "Kullanıcı:"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "VPN “%1”"
+msgstr "VPN “%1”"
+
+msgid "Verify peer certificate:"
+msgstr "Eş sertifikasını doğrula:"
+
+msgid "Web sites and other service providers can still monitor your use."
+msgstr "Web siteleri ve diğer hizmet sağlayıcıları kullanımınızı yine de izleyebilir."
+
+msgid "When you use it:"
+msgstr "Bunu kullandığınızda:"
+
+msgid "You must set a passcode to use fingerprint ID"
+msgstr "Parmak izi kimliğini kullanmak için bir şifre belirlemelisiniz"
+
+msgid "Your Wi-Fi/mobile provider can see when and how much you use the Internet, but not what for."
+msgstr "Wi-Fi/mobil sağlayıcınız interneti ne zaman ve ne kadar kullandığınızı görebilir, ancak ne için kullandığınızı göremez."
+
+msgid "Your Wi-Fi/mobile provider can still see when and how much you use the Internet."
+msgstr "Wi-Fi/mobil sağlayıcınız interneti ne zaman ve ne kadar kullandığınızı yine de görebilir."
+
+msgid "Your Wi-Fi/mobile provider can track your use of any other services. "
+msgstr "Wi-Fi/mobil sağlayıcınız diğer tüm hizmetleri kullanımınızı izleyebilir. "
+
+msgid "Your traffic to these services is private to them and the VPN provider."
+msgstr "Bu hizmetlere olan trafiğiniz yalnızca onlara ve VPN sağlayıcısına özeldir."
+
+msgid "You’re using this VPN for all Internet traffic."
+msgstr "Bu VPN'i tüm internet trafiği için kullanıyorsunuz."
+
+msgid "You’re using this VPN for specific services."
+msgstr "Bu VPN'i belirli hizmetler için kullanıyorsunuz."
