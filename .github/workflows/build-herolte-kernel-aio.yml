@@ -42,6 +42,7 @@ jobs:
             /tmp/work/arm-linux-androideabi-4.9
 
       - name: Compile exynos8890-herolte_defconfig, gadget android.o, and Image
+        shell: bash
         run: |
           set -o pipefail
           export ARCH=arm64
