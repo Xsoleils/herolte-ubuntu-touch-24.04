@@ -1,0 +1,60 @@
+name: Verify QA Patches, Tools, udev Rules & Turkish POs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-repo:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install gettext for PO catalog checks
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext
+
+      - name: Check Python 3.12 syntax and zero SyntaxWarnings
+        run: |
+          python3 -W error::SyntaxWarning -m py_compile \
+            patches/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py \
+            tools/repack_boot.py \
+            tools/adb_aio_stress_test.py
+
+      - name: Run repack_boot.py self-test
+        run: python3 tools/repack_boot.py --self-test
+
+      - name: Lint 70-exynos8890.rules for valid named host users/groups
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re
+
+          allowed = {
+              "root", "system", "radio", "audio", "video",
+              "input", "android_graphics", "android_media"
+          }
+          rules_path = pathlib.Path("patches/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules")
+          text = rules_path.read_text(encoding="utf-8")
+
+          numeric = re.findall(r'(?:OWNER|GROUP)="\d+"', text)
+          assert not numeric, f"Found numeric OWNER/GROUP values: {numeric}"
+
+          names = re.findall(r'(?:OWNER|GROUP)="([^"]+)"', text)
+          assert names, "Expected OWNER/GROUP assignments in udev rules"
+          bad = sorted({n for n in names if n not in allowed})
+          assert not bad, f"Unexpected user/group names not on Ubuntu Touch host: {bad}"
+          print(f"UDEV_LINT_OK checked_assignments={len(names)} unique={sorted(set(names))}")
+          EOF
+
+      - name: Validate all Turkish PO translation files with msgfmt
+        run: |
+          set -euo pipefail
+          find translations-tr -name '*.po' -print0 | xargs -0 -n1 sh -c 'echo "Checking $1..."; msgfmt --check --statistics -o /dev/null "$1"' _
+
+      - name: Check patch diff stats
+        run: |
+          git apply --stat upstream-issues/0001-Fix-Ubuntu-24.04-udev-Android-IDs-and-Python-3.12-Sy.patch
+          git apply --stat patches/kernel/0002-kernel-f_fs-backport-aio-support.patch

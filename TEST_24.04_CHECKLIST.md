@@ -57,7 +57,7 @@
 
 ### 5. Kamera ve Fener
 - [x] **Fotoğraf & Video Çekimi:** `4032x3024` arka kamera ve `2592x1458` kamera JPEG'leri (EXIF+EOI sağlam) ile `15.84 MB` MP4 (`ftyp/moov/free/mdat` sağlam) doğrulandı (`PASS`)
-- [ ] **HATA (`SEGV` + `fimc_is`):** `camera.ubports` `4.2.1` kapanışında `status=11/SEGV`, `camera-app.qml:73` QML hatası ve çekirdekte `69` adet `fimc_is_*` `-22` hatası var
+- [ ] **HATA (`SEGV` + `fimc_is`):** `camera.ubports` `4.2.1` kapanışında `status=11/SEGV`, `camera-app.qml:73` QML hatası ve çekirdekte `69` adet `fimc_is_*` `-22` hatası var → [`lomiri-camera-app#226`](https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/work_items/226)
 
 ### 6. Sensörler, Biyometri, Termal ve Performans
 - [x] `12` donanım sensörü, `sensorfwd`, `biometryd` (`/dev/vfsspi`), `lomiri-location-service` ve `hfd-service` aktif (`PASS`)
@@ -66,7 +66,9 @@
 
 ### 7. USB, Depolama, Libertine ve Ekosistem
 - [x] Şarj/pil (`Charging`, `%98`, `4.325V`, `32.4°C`), `mtp-server`, `/tmp` (`23` dosya, `28K`), `/var/log` (`13M`), `dpkg --audit` ve `11` click uygulaması sağlıklı (`PASS`)
-- [x] Libertine `/etc/resolv.conf` düzeltildi; VS Code `1.149.0` ve DNS `getent hosts ubuntu.com` doğrulandı (`PASS`) — container içinde `tr_TR.utf8` eksik (`MEDIUM`)
-- [ ] **FAIL (`CRITICAL`):** USB ADB `offline` (`adbd 1:14` `UsbFfs EINVAL`, Linux `3.18.140` `f_fs.c` AIO eksikliği)
-- [ ] **FAIL (`HIGH/MEDIUM`):** `70-exynos8890.rules` tanınmayan Android user/group hataları (`11` satır) + `lxc.seccomp` log taşması (`242x`) + `pam_fscrypt` / `repowerd` / `content-hub` uyarıları
+- [x] Libertine `focal` `/etc/resolv.conf`, `tr_TR.utf8` locale ve `phablet` passwd/group düzeltildi → VS Code `1.149.0` ve `kitty-ut 0.15.0` (`RC=0`) doğrulandı; üst hata bildirildi → [`libertine#137`](https://gitlab.com/ubports/development/core/libertine/-/work_items/137)
+- [x] **ÇÖZÜLDÜ & MERGE EDİLDİ (`CRITICAL`):** `f_fs.c` AIO + `ARM64 PAN` `set_fs(USER_DS)` yaması canlı `SM-G930F` üzerinde `1 MiB` `adb push`/`pull` SHA-256 ve çoklu `adb shell` testinden sıfır panic ile geçti → [`kernel-samsung-universal8890!1`](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890/-/merge_requests/1) (`236c7132`) · [`adbd#8`](https://gitlab.com/ubports/development/core/packaging/adbd/-/work_items/8)
+- [x] **GÜNCELLENDİ (`HIGH`):** `70-exynos8890.rules` (`system`, `video`, `android_graphics`, `android_media`, `radio`) + `hciattach_manager_udev.py` MR'ı `@NotKit` incelemesine göre yenilendi (`7eee5713`) → [`samsung-exynos8890!2`](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/samsung-exynos8890/-/merge_requests/2)
+- [x] **TAMAMLANDI (`%100.0`):** Hosted Weblate Türkçe (`tr`) çevirileri (`lomiri-indicator-network`, `lomiri-settings-components`, `lomiri-system-settings`, `lomiri`) `4/4` `%100.0` seviyesine getirildi
+- [ ] **AÇIK (`MEDIUM`):** `lxc.seccomp` log taşması (`242x`) → [`lxc-android-config#57`](https://gitlab.com/ubports/development/core/hybris-support/lxc-android-config/-/work_items/57) + `pam_fscrypt` / `repowerd` / `content-hub` uyarıları
 - [ ] Waydroid kurulumu (`waydroid init`) ve derin uyku (gece pil tüketimi) *(elle doğrulama)*

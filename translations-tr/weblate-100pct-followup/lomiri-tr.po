@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Stages"
+msgstr "Bölmeler"
+
+msgid "Super + S"
+msgstr "Super + S"
+
+msgid "Shows or hides the side stage."
+msgstr "Yan bölmeyi gösterir veya gizler."
+
+msgid "Moves app between main stage and side stage."
+msgstr "Uygulamayı ana bölme ile yan bölme arasında taşır."
+
+msgid "Screens and Workspaces"
+msgstr "Ekranlar ve Çalışma Alanları"
+
+msgid "Ctrl + Alt + Left or Right"
+msgstr "Ctrl + Alt + Sol veya Sağ"
+
+msgid "Switches between workspaces."
+msgstr "Çalışma alanları arasında geçiş yapar."
+
+msgid "Ctrl + Alt + Up or Down"
+msgstr "Ctrl + Alt + Yukarı veya Aşağı"
+
+msgid "Switches between screens."
+msgstr "Ekranlar arasında geçiş yapar."
+
+msgid "Ctrl + Alt + Shift + Left or Right"
+msgstr "Ctrl + Alt + Shift + Sol veya Sağ"
+
+msgid "Moves current app between workspaces."
+msgstr "Geçerli uygulamayı çalışma alanları arasında taşır."
+
+msgid "Ctrl + Alt + Shift + Up or Down"
+msgstr "Ctrl + Alt + Shift + Yukarı veya Aşağı"
+
+msgid "Moves current app between screens."
+msgstr "Geçerli uygulamayı ekranlar arasında taşır."
+
+msgctxt "Button: Restart the system to Recovery"
+msgid "Restart to Recovery"
+msgstr "Kurtarma Modunda Yeniden Başlat"
+
+msgid ""
+"Are you sure you would like\n"
+"to power off?"
+msgstr ""
+"Kapatmak istediğinize\n"
+"emin misiniz?"
+
+msgid "Takes a screenshot."
+msgstr "Ekran görüntüsü alır."
+
+msgid "Super + Space"
+msgstr "Super + Boşluk"
+
+msgid "Super + Shift + Space"
+msgstr "Super + Shift + Boşluk"
+
+msgid "Ctrl + Super + Up"
+msgstr "Ctrl + Super + Yukarı"
+
+msgid "Apps may have unsaved data:"
+msgstr "Kaydedilmemiş uygulama verileri olabilir:"
+
+msgid "Please wait %1 minute and then try again…"
+msgid_plural "Please wait %1 minutes and then try again…"
+msgstr[0] "Lütfen %1 dakika bekleyin ve yeniden deneyin…"
+msgstr[1] "Lütfen %1 dakika bekleyin ve yeniden deneyin…"
+
+msgid "Pull to refresh…"
+msgstr "Yenilemek için çekin…"
+
+msgid "Release to refresh…"
+msgstr "Yenilemek için bırakın…"
+
+msgid "In queue…"
+msgstr "Beklemede…"
+
+msgid "Drag using 3 fingers any application from one window to the other"
+msgstr "Herhangi bir uygulamayı 3 parmağınızla bir pencereden diğerine sürükleyin"
+
+msgctxt "Enter the passcode again"
+msgid "Please re-enter."
+msgstr "Lütfen yeniden girin."
+
+msgid "To proceed with no SIM tap Skip."
+msgstr "SIM kart olmadan devam etmek için Geç'e dokunun."

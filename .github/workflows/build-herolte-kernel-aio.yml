@@ -2,6 +2,15 @@ name: Compile-Verify herolte 3.18 Kernel (f_fs AIO Backport)
 
 on:
   workflow_dispatch:
+    inputs:
+      kernel_branch:
+        description: 'kernel-samsung-universal8890 branch to compile-verify'
+        required: true
+        default: 'lineage-18.1'
+        type: choice
+        options:
+          - lineage-18.1
+          - halium-11.0-4.2-bt-focal
 
 jobs:
   build-herolte-kernel:
@@ -22,14 +31,25 @@ jobs:
       - name: Checkout QA & patch repository
         uses: actions/checkout@v4
 
-      - name: Clone kernel-samsung-universal8890 and apply AIO patch
+      - name: Clone kernel-samsung-universal8890 and ensure AIO patch
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p /tmp/work/out "${GITHUB_WORKSPACE}/ci-artifacts"
-          git clone --depth=1 -b halium-11.0-4.2-bt-focal \
+          BRANCH="${{ inputs.kernel_branch || 'lineage-18.1' }}"
+          echo "Cloning branch: ${BRANCH}"
+          git clone --depth=1 -b "${BRANCH}" \
             https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890.git \
             /tmp/work/kernel
-          git -C /tmp/work/kernel apply --check "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
-          git -C /tmp/work/kernel apply "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
+
+          FFS="/tmp/work/kernel/drivers/usb/gadget/function/f_fs.c"
+          if grep -q "ffs_user_copy_worker" "${FFS}" && grep -q "set_fs(USER_DS)" "${FFS}"; then
+            echo "FunctionFS AIO + USER_DS fix already present upstream on ${BRANCH}; skipping patch apply."
+          else
+            echo "Applying 0002-kernel-f_fs-backport-aio-support.patch..."
+            git -C /tmp/work/kernel apply --check "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
+            git -C /tmp/work/kernel apply "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
+          fi
           git -C /tmp/work/kernel diff --stat
 
       - name: Clone GCC 4.9 Android toolchains (matching Halium 11 CI)

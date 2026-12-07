@@ -1,23 +1,31 @@
-# Samsung Galaxy S7 (`SM-G930F` / `herolte`) — Ubuntu Touch `24.04-1.x` QA Audit & Contributions
+# Samsung Galaxy S7 (`SM-G930F` / `herolte`) — Ubuntu Touch `24.04-1.x` QA Audit, Fixes & Tools
 
-This repository collects the real-hardware QA audit, adaptation fixes, ready-to-file upstream bug drafts, and Turkish (`tr`) Weblate translation files produced on a **Samsung Galaxy S7 Exynos (`herolte`)** upgraded to **Ubuntu Touch `24.04-1.x` (`Ubuntu 24.04.5 LTS`, build `1021`, Linux `3.18.140-ge697e3acd8b2`)**.
+This repository collects the real-hardware QA audit, upstreamed kernel & adaptation fixes, live-device verification tools, GitHub Actions CI checks, upstream UBports bug reports, and Turkish (`tr`) Weblate translation packages produced on a **Samsung Galaxy S7 Exynos (`herolte`)** running **Ubuntu Touch `24.04-1.x` (`Ubuntu 24.04.5 LTS`, build `1021`, Linux `3.18.140`)**.
 
-## Contents
+## Upstream Contributions & Live Status
 
-* [TEST_24.04_CHECKLIST.md](./TEST_24.04_CHECKLIST.md) — Hardware & subsystem QA checklist (Turkish). *(SIM card was not inserted during testing; cellular calls/SMS/LTE data remain marked untested.)*
-* [REPORT_24.04_HEROLTE.md](./REPORT_24.04_HEROLTE.md) — Severity-ranked engineering QA report and telemetry summary (`CRITICAL` → `LOW`).
-* [`patches/`](./patches/overlay_template/system/) — Fixed `herolte` adaptation files verified on `24.04-1.x` build `1021`:
-  * [`70-exynos8890.rules`](./patches/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules) — Fixes `14` `systemd-udevd` unknown Android user/group errors (`udevadm verify`: `Success: 1, Fail: 0`).
-  * [`hciattach_manager_udev.py`](./patches/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py) — Fixes Python `3.12.3` `SyntaxWarning: invalid escape sequence '\['`.
-* [`upstream-issues/`](./upstream-issues/) — Exported `git format-patch` and 4 ready-to-file UBports GitLab issue / MR drafts:
-  * [Patch file](./upstream-issues/0001-Fix-Ubuntu-24.04-udev-Android-IDs-and-Python-3.12-Sy.patch)
-  * [01 — USB ADB `offline` (`UsbFfs EINVAL` on 3.18 kernel)](./upstream-issues/01-ubports-adbd-usbffs-einval-3.18.md)
-  * [02 — `camera.ubports` `4.2.1` `SIGSEGV`, `camera-app.qml:73`, and `fimc_is` `-22` errors](./upstream-issues/02-camera-app-segv-and-qml-orientation.md)
-  * [03 — Libertine `20.04 → 24.04` `/etc/resolv.conf` breakage & missing `tr_TR.utf8` locale](./upstream-issues/03-libertine-2404-resolv-conf-and-locale.md)
-  * [04 — `samsung-exynos8890` MR description & `lxc-android-config` `lxc.seccomp` spam (`242x`)](./upstream-issues/04-herolte-2404-mr-and-lxc-seccomp.md)
-* [`translations-tr/`](./translations-tr/) — Verified Turkish (`.po`) Weblate packages (`0` errors on `msgfmt --check --statistics`, `100%` coverage vs `de.mo` gaps):
-  * [README_WEBLATE_TR.md](./translations-tr/README_WEBLATE_TR.md)
-  * [`lomiri-system-settings-tr.po`](./translations-tr/lomiri-system-settings-tr.po) (`48` entries)
-  * [`lomiri-tr.po`](./translations-tr/lomiri-tr.po) (`46` entries)
-  * [`lomiri-indicator-network-tr.po`](./translations-tr/lomiri-indicator-network-tr.po) (`113` entries)
-  * [`lomiri-settings-components-tr.po`](./translations-tr/lomiri-settings-components-tr.po) (`96` entries)
+| Target | Link | Status | Summary |
+| :--- | :--- | :--- | :--- |
+| **`kernel-samsung-universal8890`** | [!1](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890/-/merge_requests/1) | **Merged** (`236c7132` by `@NotKit`) | Linux `3.18.140` FunctionFS AIO (`read_iter`/`write_iter`) + `ARM64 PAN` `set_fs(USER_DS)` fix resolving `CRITICAL` USB ADB `offline` (`adbd#8`) |
+| **`samsung-exynos8890`** | [!2](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/samsung-exynos8890/-/merge_requests/2) | **Open** (updated `7eee5713` per `@NotKit`) | Replace legacy Android user/group names in `70-exynos8890.rules` with named host users/groups (`system`, `video`, `android_graphics`, `android_media`, `radio`) + `hciattach_manager_udev.py` Python 3.12 `SyntaxWarning` fix |
+| **`adbd`** | [#8](https://gitlab.com/ubports/development/core/packaging/adbd/-/work_items/8) | **Open** ([!1 proof linked](https://gitlab.com/ubports/development/core/packaging/adbd/-/work_items/8#note_4409548630)) | USB ADB `UsbFfs EINVAL` regression on Linux `< 4.4` kernels |
+| **`lomiri-camera-app`** | [#226](https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/work_items/226) | **Open** | `camera.ubports` `4.2.1` exit `SIGSEGV`, `camera-app.qml:73`, and `fimc_is` `-22` errors |
+| **`libertine`** | [#137](https://gitlab.com/ubports/development/core/libertine/-/work_items/137) | **Open** | `20.04 → 24.04` `/etc/resolv.conf` `bwrap` failure + missing `tr_TR.utf8` container locale |
+| **`lxc-android-config`** | [#57](https://gitlab.com/ubports/development/core/hybris-support/lxc-android-config/-/work_items/57) | **Open** | `lxc.seccomp` unsupported config key boot log spam (`242x`) |
+| **Hosted Weblate (`tr`)** | [Lomiri `tr`](https://hosted.weblate.org/projects/lomiri/) | **100.0% (4/4)** | `lomiri-indicator-network` `209/209` (`0` checks), `lomiri-settings-components` `108/108` (`0` checks), `lomiri-system-settings` `757/757`, `lomiri` `218/218` |
+
+## Repository Structure
+
+* [REPORT_24.04_HEROLTE.md](./REPORT_24.04_HEROLTE.md) — Severity-ranked QA report (`CRITICAL` → `LOW`), environment telemetry, and `2026-12-07` post-audit resolutions.
+* [TEST_24.04_CHECKLIST.md](./TEST_24.04_CHECKLIST.md) — Hardware & subsystem QA checklist (Turkish) with post-audit resolution updates. *(SIM card not inserted during testing; cellular calls/SMS/LTE remain untested.)*
+* [KERNEL_AIO_AND_CI_GUIDE.md](./KERNEL_AIO_AND_CI_GUIDE.md) — Technical deep-dive into Linux `3.18.140` FunctionFS AIO, the `ARM64 PAN` `set_fs(USER_DS)` panic root cause & fix, CI build steps, and hardware verification.
+* [`patches/`](./patches/) — Adaptation & kernel patches:
+  * [`patches/kernel/0002-kernel-f_fs-backport-aio-support.patch`](./patches/kernel/0002-kernel-f_fs-backport-aio-support.patch) — Merged upstream into `kernel-samsung-universal8890` (`lineage-18.1`).
+  * [`patches/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules`](./patches/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules) — Named host users/groups only (`0` numeric IDs).
+  * [`patches/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py`](./patches/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py) — Python `3.12` raw regex fix.
+* [`tools/`](./tools/) — Reusable verification & boot packaging utilities:
+  * [`tools/repack_boot.py`](./tools/repack_boot.py) — Samsung `SEANDROIDENFORCE` + `mkbootimg_modified` SHA-1 `boot.img` repacker (includes `--self-test`).
+  * [`tools/adb_aio_stress_test.py`](./tools/adb_aio_stress_test.py) — Live USB ADB multi-shell + `1 MiB` `push`/`pull` SHA-256 + panic-free uptime verifier.
+* [`upstream-issues/`](./upstream-issues/) — Exported `0001` adaptation patch and detailed bug reports (`01`–`04`).
+* [`translations-tr/`](./translations-tr/) — Initial Turkish `.po` packages + `weblate-100pct-followup/` fixes bringing all 4 Weblate components to `100.0%` (`0` `msgfmt` errors).
+* [`.github/workflows/`](./.github/workflows/) — Automated repository QA (`verify-repo.yml`) and Halium 11 GCC `4.9` kernel compile verification (`build-herolte-kernel-aio.yml`).

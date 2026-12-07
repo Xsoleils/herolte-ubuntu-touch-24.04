@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-indicator-network\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "WPA3"
+msgstr "WPA3"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Connecting"
+msgstr "Bağlanıyor"
+
+msgid "Disabled"
+msgstr "Devre dışı"
+
+msgid "Disconnected"
+msgstr "Bağlantı kesildi"
+
+msgid "Online"
+msgstr "Çevrimiçi"
+
+msgid "Failed"
+msgstr "Başarısız"
+
+msgid "Ethernet (%1)"
+msgstr "Ethernet (%1)"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "Ethernet settings…"
+msgstr "Ethernet ayarları…"
+
+msgid "Other network…"
+msgstr "Diğer ağ…"
+
+msgid "No Signal"
+msgstr "Sinyal Yok"
+
+msgid "Sorry, incorrect %{1} PIN."
+msgstr "Üzgünüz, hatalı %{1} PIN."
+
+msgid "Cellular settings…"
+msgstr "Hücresel ayarlar…"
+
+msgid "VPN settings…"
+msgstr "VPN ayarları…"
+
+msgid "Wi-Fi settings…"
+msgstr "Wi-Fi ayarları…"

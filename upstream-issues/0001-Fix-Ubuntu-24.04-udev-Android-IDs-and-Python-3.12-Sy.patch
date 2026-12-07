@@ -1,16 +1,19 @@
-From 4ebb51adb6a5c4859f95ed852abf1a87fea01d9e Mon Sep 17 00:00:00 2001
 From: soleil <soleil@users.noreply.gitlab.com>
-Date: Sun, 6 Dec 2026 20:04:23 +0300
-Subject: [PATCH] Fix Ubuntu 24.04 udev Android IDs and Python 3.12
- SyntaxWarning
+Date: Mon, 7 Dec 2026 19:20:00 +0300
+Subject: [PATCH] Fix Ubuntu 24.04 udev rules (named host groups) and Python 3.12 SyntaxWarning
+
+Replace nonexistent Android AID names in 70-exynos8890.rules with existing
+Ubuntu Touch host user/group names (system, video, android_graphics,
+android_media, radio) and use a raw regex string in
+hciattach_manager_udev.py to eliminate Python 3.12 SyntaxWarning.
 
 ---
- .../usr/lib/udev/rules.d/70-exynos8890.rules  | 20 +++++++++----------
- .../device-hacks.d/hciattach_manager_udev.py  |  2 +-
+ .../system/usr/lib/udev/rules.d/70-exynos8890.rules  | 20 ++++++++++----------
+ .../device-hacks.d/hciattach_manager_udev.py         |  2 +-
  2 files changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules b/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules
-index e81eb0a..62ae4f1 100644
+index e81eb0a..92fd83d 100644
 --- a/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules
 +++ b/overlay_template/system/usr/lib/udev/rules.d/70-exynos8890.rules
 @@ -1,14 +1,14 @@
@@ -27,7 +30,7 @@ index e81eb0a..62ae4f1 100644
  ACTION=="add", KERNEL=="video20", OWNER="root", GROUP="root", MODE="0600"
 -ACTION=="add", KERNEL=="media0", OWNER="system", GROUP="camera", MODE="0660"
 -ACTION=="add", KERNEL=="media1", OWNER="system", GROUP="graphics", MODE="0660"
-+ACTION=="add", KERNEL=="media0", OWNER="system", GROUP="1006", MODE="0660"
++ACTION=="add", KERNEL=="media0", OWNER="system", GROUP="video", MODE="0660"
 +ACTION=="add", KERNEL=="media1", OWNER="system", GROUP="android_graphics", MODE="0660"
  ACTION=="add", KERNEL=="v4l-subdev0", OWNER="root", GROUP="root", MODE="0600"
  ACTION=="add", KERNEL=="v4l-subdev1", OWNER="root", GROUP="root", MODE="0600"
@@ -38,8 +41,8 @@ index e81eb0a..62ae4f1 100644
  ACTION=="add", KERNEL=="video51", OWNER="root", GROUP="root", MODE="0600"
 -ACTION=="add", KERNEL=="m2m1shot_scaler0", OWNER="mediacodec", GROUP="graphics", MODE="0660"
 -ACTION=="add", KERNEL=="m2m1shot_scaler1", OWNER="cameraserver", GROUP="cameraserver", MODE="0660"
-+ACTION=="add", KERNEL=="m2m1shot_scaler0", OWNER="1046", GROUP="android_graphics", MODE="0660"
-+ACTION=="add", KERNEL=="m2m1shot_scaler1", OWNER="1047", GROUP="1047", MODE="0660"
++ACTION=="add", KERNEL=="m2m1shot_scaler0", OWNER="system", GROUP="android_graphics", MODE="0660"
++ACTION=="add", KERNEL=="m2m1shot_scaler1", OWNER="system", GROUP="video", MODE="0660"
  ACTION=="add", KERNEL=="video55", OWNER="root", GROUP="root", MODE="0600"
 -ACTION=="add", KERNEL=="fimg2d", OWNER="system", GROUP="graphics", MODE="0666"
 +ACTION=="add", KERNEL=="fimg2d", OWNER="system", GROUP="android_graphics", MODE="0666"
@@ -52,8 +55,8 @@ index e81eb0a..62ae4f1 100644
  ACTION=="add", KERNEL=="video231", OWNER="root", GROUP="root", MODE="0600"
 -ACTION=="add", KERNEL=="media2", OWNER="media", GROUP="media", MODE="0660"
 -ACTION=="add", KERNEL=="m2m1shot_jpeg", OWNER="media", GROUP="media", MODE="0660"
-+ACTION=="add", KERNEL=="media2", OWNER="1013", GROUP="android_media", MODE="0660"
-+ACTION=="add", KERNEL=="m2m1shot_jpeg", OWNER="1013", GROUP="android_media", MODE="0660"
++ACTION=="add", KERNEL=="media2", OWNER="system", GROUP="android_media", MODE="0660"
++ACTION=="add", KERNEL=="m2m1shot_jpeg", OWNER="system", GROUP="android_media", MODE="0660"
  ACTION=="add", KERNEL=="video12", OWNER="root", GROUP="root", MODE="0600"
  ACTION=="add", KERNEL=="seiren", OWNER="system", GROUP="audio", MODE="0660"
  ACTION=="add", KERNEL=="umts_dm0", OWNER="radio", GROUP="radio", MODE="0660"
@@ -62,7 +65,7 @@ index e81eb0a..62ae4f1 100644
  ACTION=="add", KERNEL=="block/platform/155a0000.ufs/by-name/CP_DEBUG", OWNER="radio", GROUP="system", MODE="0660"
  ACTION=="add", KERNEL=="umts*", OWNER="system", GROUP="radio", MODE="0660"
 -ACTION=="add", KERNEL=="umts_csd", OWNER="system", GROUP="loop_radio", MODE="0660"
-+ACTION=="add", KERNEL=="umts_csd", OWNER="system", GROUP="1030", MODE="0660"
++ACTION=="add", KERNEL=="umts_csd", OWNER="system", GROUP="radio", MODE="0660"
  ACTION=="add", KERNEL=="smd4", OWNER="system", GROUP="radio", MODE="0660"
  ACTION=="add", KERNEL=="input/event*", OWNER="system", GROUP="input", MODE="0660"
  ACTION=="add", KERNEL=="ssp_sensorhub", OWNER="system", GROUP="system", MODE="0660"
@@ -79,6 +82,3 @@ index bd3540c..e153205 100644
  while True:
  	line = udev_monitor_process.stdout.readline().decode("utf-8")
  	rfkill_ignore_lock.acquire()
--- 
-2.56.1.windows.1
-

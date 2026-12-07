@@ -138,3 +138,18 @@ Deep QA auditing across `systemd`, `journalctl` (`270` system `err`, `551` `warn
 | **LEDs** | `led_r/g/b/w` (`max=255`), `leds-sec1` (`max=15`), `torch-light` (`max=15`) |
 | **Storage & Cleanliness** | `/` `2.9G/4.1G` (`71%`, `25%` inodes), `/userdata` `3.2G/25G` (`14%`, `4%` inodes), `/tmp` `23` files (`28K`), `/var/log` `13M`, `~/.cache` `2.8G`, `dpkg --audit` clean |
 | **Custom Additions** | `s7-navkeys.service` `active`, `agy 1.5.25` intact, `PARAM` `POWERED BY soleil` preserved, Libertine `focal` VS Code `1.149.0` + DNS operational |
+
+---
+
+## 4. Post-Audit Resolutions (`2026-12-07`)
+
+* **`[CRIT-1]` USB ADB `offline` (`adbd#8`) — RESOLVED & MERGED UPSTREAM:**
+  * FunctionFS AIO (`read_iter`/`write_iter`, `io_completion_wq`, `ffs_aio_cancel`, and `set_fs(USER_DS)` in `ffs_user_copy_worker` for `CONFIG_ARM64_PAN=y`) was built via Halium 11 GCC 4.9 ([CI Run `47690544890`](https://github.com/Xsoleils/herolte-ubuntu-touch-24.04/actions/runs/47690544890)), flashed to `SM-G930F`, and verified with `adb devices` online, 5 consecutive `adb shell` checks, `1 MiB` push/pull SHA-256 match (`92f36f0b...`), and zero panics (`uptime -s` unchanged).
+  * Submitted and merged upstream into [`kernel-samsung-universal8890!1`](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890/-/merge_requests/1) (commit `236c7132` by `@NotKit`), and linked on [`adbd#8`](https://gitlab.com/ubports/development/core/packaging/adbd/-/work_items/8#note_4409548630).
+* **`[HIGH-2]` Libertine `focal` (`libertine#137`) — FIXED LOCALLY & REPORTED:**
+  * Beyond replacing the dangling `/etc/resolv.conf` symlink, uncommented `tr_TR.UTF-8 UTF-8` in `focal/rootfs/etc/locale.gen`, added `phablet` (`32011`) entries to `focal/rootfs/etc/passwd` and `etc/group`, and ran `localedef -i tr_TR -f UTF-8 tr_TR.UTF-8`. Confirmed `kitty-ut --version` (`kitty 0.15.0`, `RC=0`) and `code --no-sandbox --version` (`1.149.0`, `RC=0`) run cleanly with zero locale or `getpwuid` warnings. Reported in [`libertine#137`](https://gitlab.com/ubports/development/core/libertine/-/work_items/137).
+* **`[HIGH-3]` & `[LOW-1]` `70-exynos8890.rules` + `hciattach_manager_udev.py` — UPDATED IN MR [`samsung-exynos8890!2`](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/samsung-exynos8890/-/merge_requests/2):**
+  * Updated `70-exynos8890.rules` per `@NotKit`'s review feedback (commit `7eee5713`) to use only named users/groups present on Ubuntu Touch host (`/etc/passwd` + `/etc/group`: `system`, `video`, `android_graphics`, `android_media`, `radio`), leaving zero numeric UID/GID assignments.
+* **`[MED-2]` Turkish (`tr`) Weblate Localization — 100.0% ACROSS ALL 4 COMPONENTS:**
+  * Uploaded follow-up fixes to Hosted Weblate so `lomiri-indicator-network` (`209/209`, `0` checks), `lomiri-settings-components` (`108/108`, `0` checks), `lomiri-system-settings` (`757/757`), and `lomiri` (`218/218`) all reached **100.0%** completion.
+* **Remaining Open Upstream Issues:** [`lomiri-camera-app#226`](https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/work_items/226) (`[HIGH-1]`), [`lxc-android-config#57`](https://gitlab.com/ubports/development/core/hybris-support/lxc-android-config/-/work_items/57) (`[MED-1]`).

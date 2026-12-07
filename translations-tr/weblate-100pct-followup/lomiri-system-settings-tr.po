@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-system-settings\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "• Encryption requires a PIN or passphrase to be set. Please set a PIN or passphrase before continuing."
+msgstr "• Şifreleme için bir PIN veya parola belirlenmesi gerekir. Lütfen devam etmeden önce bir PIN veya parola belirleyin."
+
+msgid "Advanced settings"
+msgstr "Gelişmiş ayarlar"
+
+msgid "Date & Time"
+msgstr "Tarih ve Saat"
+
+msgctxt "%1 will be filled with the SSID of the wifi network"
+msgid "Connect to %1"
+msgstr "%1 ağına bağlan"
+
+msgid "Apps:"
+msgstr "Uygulamalar:"
+
+msgid "space"
+msgstr "boş alan"
