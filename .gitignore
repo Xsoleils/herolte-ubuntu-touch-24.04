@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.pyo
+ci-artifacts/
+.DS_Store
