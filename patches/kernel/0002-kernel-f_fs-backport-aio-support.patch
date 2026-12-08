@@ -14,7 +14,7 @@ kworker addr_limit to USER_DS during use_mm/copy_to_iter.
 
 ---
 diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index 5515232..6bc0d18 100644
+index 5515232..30ea94b 100644
 --- a/drivers/usb/gadget/function/f_fs.c
 +++ b/drivers/usb/gadget/function/f_fs.c
 @@ -22,6 +22,10 @@
@@ -62,7 +62,7 @@ index 5515232..6bc0d18 100644
  static void ffs_epfile_io_complete(struct usb_ep *_ep, struct usb_request *req)
  {
  	ENTER();
-@@ -741,14 +765,77 @@ static void ffs_epfile_io_complete(struct usb_ep *_ep, struct usb_request *req)
+@@ -741,14 +765,94 @@ static void ffs_epfile_io_complete(struct usb_ep *_ep, struct usb_request *req)
  	}
  }
  
@@ -77,19 +77,33 @@ index 5515232..6bc0d18 100644
 +	struct ffs_data *ffs = io_data->ffs;
 +	struct kiocb *kiocb = io_data->kiocb;
 +	ssize_t ret = req->status ? req->status : req->actual;
++	unsigned long flags;
++
++	/* Detach kiocb under eps_lock before aio_complete or freeing io_data. */
++	spin_lock_irqsave(&ffs->eps_lock, flags);
++	kiocb->private = NULL;
++	spin_unlock_irqrestore(&ffs->eps_lock, flags);
 +
 +	if (io_data->read && ret > 0) {
-+		mm_segment_t oldfs = get_fs();
-+		size_t n = min_t(size_t, ret, iov_iter_count(&io_data->data));
++		if (likely(io_data->mm &&
++			   atomic_inc_not_zero(&io_data->mm->mm_users))) {
++			mm_segment_t oldfs = get_fs();
++			size_t n = min_t(size_t, ret,
++					 iov_iter_count(&io_data->data));
 +
-+		use_mm(io_data->mm);
-+		set_fs(USER_DS);
-+		if (unlikely(copy_to_iter(io_data->buf, n, &io_data->data) != n))
-+			ret = -EFAULT;
-+		else
-+			ret = n;
-+		set_fs(oldfs);
-+		unuse_mm(io_data->mm);
++			use_mm(io_data->mm);
++			set_fs(USER_DS);
++			if (unlikely(copy_to_iter(io_data->buf, n,
++						  &io_data->data) != n))
++				ret = -EFAULT;
++			else
++				ret = n;
++			set_fs(oldfs);
++			unuse_mm(io_data->mm);
++			mmput(io_data->mm);
++		} else {
++			ret = -ESHUTDOWN;
++		}
 +	}
 +
 +	/* Complete kiocb before freeing io_data so ffs_aio_cancel cannot UAF. */
@@ -124,8 +138,11 @@ index 5515232..6bc0d18 100644
 +	spin_lock_irqsave(&epfile->ffs->eps_lock, flags);
 +	io_data = kiocb->private;
 +	if (likely(io_data && epfile->ep == io_data->ffs_ep &&
-+		   io_data->ep && io_data->req))
++		   io_data->ep && io_data->req)) {
 +		ret = usb_ep_dequeue(io_data->ep, io_data->req);
++		if (!ret)
++			kiocb->private = NULL;
++	}
 +	spin_unlock_irqrestore(&epfile->ffs->eps_lock, flags);
 +
 +	return ret;
@@ -144,7 +161,7 @@ index 5515232..6bc0d18 100644
  	int halt;
  
  	/* Are we still active? */
-@@ -770,10 +857,21 @@ static ssize_t ffs_epfile_io(struct file *file,
+@@ -770,10 +874,21 @@ static ssize_t ffs_epfile_io(struct file *file,
  			ret = -EINTR;
  			goto error;
  		}
@@ -167,7 +184,7 @@ index 5515232..6bc0d18 100644
  	if (halt && epfile->isoc) {
  		ret = -EINVAL;
  		goto error;
-@@ -785,18 +883,26 @@ static ssize_t ffs_epfile_io(struct file *file,
+@@ -785,18 +900,26 @@ static ssize_t ffs_epfile_io(struct file *file,
  		 * Controller may require buffer size to be aligned to
  		 * maxpacketsize of an out endpoint.
  		 */
@@ -196,7 +213,7 @@ index 5515232..6bc0d18 100644
  	/* We will be using request */
  	ret = ffs_mutex_lock(&epfile->mutex, file->f_flags & O_NONBLOCK);
  	if (unlikely(ret))
-@@ -814,8 +920,8 @@ static ssize_t ffs_epfile_io(struct file *file,
+@@ -814,8 +937,8 @@ static ssize_t ffs_epfile_io(struct file *file,
  			usb_ep_set_halt(ep->ep);
  		spin_unlock_irq(&epfile->ffs->eps_lock);
  		ret = -EBADMSG;
@@ -207,7 +224,7 @@ index 5515232..6bc0d18 100644
  		DECLARE_COMPLETION_ONSTACK(done);
  
  		struct usb_request *req = ep->req;
-@@ -842,37 +948,119 @@ static ssize_t ffs_epfile_io(struct file *file,
+@@ -842,37 +965,119 @@ static ssize_t ffs_epfile_io(struct file *file,
  			 * data then user space has space for.
  			 */
  			ret = ep->status;
@@ -338,7 +355,7 @@ index 5515232..6bc0d18 100644
  }
  
  static int
-@@ -957,8 +1145,10 @@ static const struct file_operations ffs_epfile_operations = {
+@@ -957,8 +1162,10 @@ static const struct file_operations ffs_epfile_operations = {
  	.llseek =	no_llseek,
  
  	.open =		ffs_epfile_open,
@@ -351,7 +368,7 @@ index 5515232..6bc0d18 100644
  	.release =	ffs_epfile_release,
  	.unlocked_ioctl =	ffs_epfile_ioctl,
  };
-@@ -1291,6 +1481,8 @@ static void ffs_data_put(struct ffs_data *ffs)
+@@ -1291,6 +1498,8 @@ static void ffs_data_put(struct ffs_data *ffs)
  		ffs_data_clear(ffs);
  		BUG_ON(waitqueue_active(&ffs->ev.waitq) ||
  		       waitqueue_active(&ffs->ep0req_completion.wait));
@@ -360,7 +377,7 @@ index 5515232..6bc0d18 100644
  		kfree(ffs->dev_name);
  		kfree(ffs);
  	}
-@@ -1309,7 +1501,9 @@ static void ffs_data_closed(struct ffs_data *ffs)
+@@ -1309,7 +1518,9 @@ static void ffs_data_closed(struct ffs_data *ffs)
  			mdelay(20);
  			functionfs_closed_callback(ffs);
  		}
@@ -371,7 +388,7 @@ index 5515232..6bc0d18 100644
  		ffs_data_reset(ffs);
  	}
  
-@@ -1324,6 +1518,12 @@ static struct ffs_data *ffs_data_new(void)
+@@ -1324,6 +1535,12 @@ static struct ffs_data *ffs_data_new(void)
  
  	ENTER();
  
