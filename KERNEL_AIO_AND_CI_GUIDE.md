@@ -43,7 +43,7 @@ Because Exynos 8890 enables `CONFIG_ARM64_PAN=y` (`CONFIG_ARM64_UAO=y`), kernel 
   * 5 consecutive `adb shell` commands (`uname -a`, `/etc/os-release`, `id`, `systemctl --failed` → `0 loaded units listed.`, `adbd.service` journal) passed cleanly
   * `1 MiB` random payload `adb push` (`19.9 MB/s`) + `adb pull` (`30.9 MB/s`) matched bit-for-bit (`SHA-256: 92f36f0bd081c29aadda15a112c69de2c1ced175b2a1fa7a2ce21b367c5fe659`)
   * `uptime -s` remained unchanged before and after stress tests (`SAME_BOOT=True`, **zero kernel panics**)
-* **Upstream Status:** Merged into UBports [`kernel-samsung-universal8890` (`lineage-18.1`) via MR `!1`](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890/-/merge_requests/1) (commit `236c7132`).
+* **Upstream Status:** Merged into UBports [`kernel-samsung-universal8890` (`lineage-18.1`) via MR `!1`](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890/-/merge_requests/1) (commit `236c7132`); also submitted targeting **`halium-11.0-4.2-bt-focal`** (the branch used by `deviceinfo_herolte`/`hero2lte`/`gracerlte`) via [**MR `!2`**](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/kernel-samsung-universal8890/-/merge_requests/2) (`d3a14e75`).
 
 ---
 
@@ -81,6 +81,9 @@ From `.gitlab-ci.yml`, `build.sh`, `deviceinfo_herolte`, and `halium-generic-ada
 * **Kernel Build Target:** `deviceinfo_kernel_defconfig="exynos8890-herolte_defconfig"`, outputting `Image` (`deviceinfo_kernel_disable_modules="true"`).
 * **Packaging `boot.img` (`halium-11` `make-bootimage.sh`):**
   * Combines compiled kernel `Image` + `prebuilt_dt_herolte.img` + `halium-boot-ramdisk.img` (`initrd.img-touch-arm64`) using `mkbootimg_modified/mkbootimg` (`pagesize=2048`, `base=0x10000000`, `os_version=11`, `tailtype=SEAndroid`).
+* **CI Runner & OTA Note (`2026-12-08`):**
+  * [`samsung-exynos8890!3`](https://gitlab.com/ubports/porting/community-ports/android11/samsung-galaxy-s7/samsung-exynos8890/-/merge_requests/3) adds `default: tags: [ubports]` to `.gitlab-ci.yml` so upstream builds run on UBports runners rather than failing with `ci_quota_exceeded`.
+  * Daily OTA builds `1022` (`2026-12-07`) and `1023` (`2026-12-08`) still ship `boot=20230827-12038` / `device=20261024-11791`; keep build `1021` + flashed AIO `boot.img` until new `boot` tarballs are published.
 
 > [!CAUTION]
 > Always keep a verified backup of your working `BOOT` partition before flashing any experimental `boot.img`.
