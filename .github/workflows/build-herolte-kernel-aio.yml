@@ -50,6 +50,15 @@ jobs:
             git -C /tmp/work/kernel apply --check "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
             git -C /tmp/work/kernel apply "${GITHUB_WORKSPACE}/patches/kernel/0002-kernel-f_fs-backport-aio-support.patch"
           fi
+
+          DIS="/tmp/work/kernel/drivers/media/platform/exynos/fimc-is2/fimc-is-video-dis.c"
+          if grep -q "struct fimc_is_video \*video = video_drvdata(file);" "${DIS}"; then
+            echo "FIMC-IS2 vidioc_querycap fix already present upstream on ${BRANCH}; skipping patch apply."
+          else
+            echo "Applying 0003-media-exynos-fimc-is2-fix-vidioc_querycap-type-confusion.patch..."
+            git -C /tmp/work/kernel apply --check "${GITHUB_WORKSPACE}/patches/kernel/0003-media-exynos-fimc-is2-fix-vidioc_querycap-type-confusion.patch"
+            git -C /tmp/work/kernel apply "${GITHUB_WORKSPACE}/patches/kernel/0003-media-exynos-fimc-is2-fix-vidioc_querycap-type-confusion.patch"
+          fi
           git -C /tmp/work/kernel diff --stat
 
       - name: Clone GCC 4.9 Android toolchains (matching Halium 11 CI)

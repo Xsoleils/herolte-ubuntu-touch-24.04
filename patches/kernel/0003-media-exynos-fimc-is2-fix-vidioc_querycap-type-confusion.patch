@@ -1,0 +1,128 @@
+From: Soleil <Xsoleils@users.noreply.github.com>
+Subject: [PATCH] media: exynos: fimc-is2: fix vidioc_querycap video_drvdata type confusion
+
+fimc_is_video_probe() registers each video device with:
+    video_set_drvdata(&video->vd, video);
+
+so video_drvdata(file) returns `struct fimc_is_video *`, not
+`struct fimc_is_core *`. Five V4L2 vidioc_querycap handlers (dis, isp,
+scc, scp, vra) mistakenly cast video_drvdata(file) to
+`struct fimc_is_core *` and dereference `core->pdev->name`, causing an
+immediate kernel NULL/invalid pointer dereference panic (`do_translation_fault`
+-> `v4l_querycap` -> `oops=panic`) whenever any userspace process (such as
+Firefox enumerating V4L2 devices when Waydroid exposes /dev/video*) invokes
+VIDIOC_QUERYCAP on e.g. /dev/video150 (exynos-fimc-is-dis).
+
+Use `struct fimc_is_video *video = video_drvdata(file)` with a NULL guard
+and populate `cap->driver` / `cap->card` from `video->vd.name` via `strlcpy`.
+
+--- a/drivers/media/platform/exynos/fimc-is2/fimc-is-video-dis.c
++++ b/drivers/media/platform/exynos/fimc-is2/fimc-is-video-dis.c
+@@ -205,11 +205,14 @@
+ static int fimc_is_dis_video_querycap(struct file *file, void *fh,
+ 					struct v4l2_capability *cap)
+ {
+-	struct fimc_is_core *core = video_drvdata(file);
+-
+-	strncpy(cap->driver, core->pdev->name, sizeof(cap->driver) - 1);
+-
+-	strncpy(cap->card, core->pdev->name, sizeof(cap->card) - 1);
++	struct fimc_is_video *video = video_drvdata(file);
++
++	if (!video)
++		return -EINVAL;
++
++	strlcpy(cap->driver, video->vd.name, sizeof(cap->driver));
++
++	strlcpy(cap->card, video->vd.name, sizeof(cap->card));
+ 	cap->bus_info[0] = 0;
+ 	cap->version = KERNEL_VERSION(1, 0, 0);
+ 	cap->capabilities = V4L2_CAP_STREAMING
+--- a/drivers/media/platform/exynos/fimc-is2/fimc-is-video-isp.c
++++ b/drivers/media/platform/exynos/fimc-is2/fimc-is-video-isp.c
+@@ -251,11 +251,14 @@
+ static int fimc_is_ixs_video_querycap(struct file *file, void *fh,
+ 					struct v4l2_capability *cap)
+ {
+-	struct fimc_is_core *isp = video_drvdata(file);
+-
+-	strncpy(cap->driver, isp->pdev->name, sizeof(cap->driver) - 1);
+-
+-	strncpy(cap->card, isp->pdev->name, sizeof(cap->card) - 1);
++	struct fimc_is_video *video = video_drvdata(file);
++
++	if (!video)
++		return -EINVAL;
++
++	strlcpy(cap->driver, video->vd.name, sizeof(cap->driver));
++
++	strlcpy(cap->card, video->vd.name, sizeof(cap->card));
+ 	cap->bus_info[0] = 0;
+ 	cap->version = KERNEL_VERSION(1, 0, 0);
+ 	cap->capabilities = V4L2_CAP_STREAMING
+--- a/drivers/media/platform/exynos/fimc-is2/fimc-is-video-scc.c
++++ b/drivers/media/platform/exynos/fimc-is2/fimc-is-video-scc.c
+@@ -215,12 +215,15 @@
+ static int fimc_is_scc_video_querycap(struct file *file, void *fh,
+ 						struct v4l2_capability *cap)
+ {
+-	struct fimc_is_core *isp = video_drvdata(file);
+-
+-	strncpy(cap->driver, isp->pdev->name, sizeof(cap->driver) - 1);
++	struct fimc_is_video *video = video_drvdata(file);
++
++	if (!video)
++		return -EINVAL;
++
++	strlcpy(cap->driver, video->vd.name, sizeof(cap->driver));
+ 
+ 	dbg("(devname : %s)\n", cap->driver);
+-	strncpy(cap->card, isp->pdev->name, sizeof(cap->card) - 1);
++	strlcpy(cap->card, video->vd.name, sizeof(cap->card));
+ 	cap->bus_info[0] = 0;
+ 	cap->version = KERNEL_VERSION(1, 0, 0);
+ 	cap->capabilities = V4L2_CAP_STREAMING
+--- a/drivers/media/platform/exynos/fimc-is2/fimc-is-video-scp.c
++++ b/drivers/media/platform/exynos/fimc-is2/fimc-is-video-scp.c
+@@ -215,12 +215,15 @@
+ static int fimc_is_scp_video_querycap(struct file *file, void *fh,
+ 	struct v4l2_capability *cap)
+ {
+-	struct fimc_is_core *core = video_drvdata(file);
+-
+-	strncpy(cap->driver, core->pdev->name, sizeof(cap->driver) - 1);
++	struct fimc_is_video *video = video_drvdata(file);
++
++	if (!video)
++		return -EINVAL;
++
++	strlcpy(cap->driver, video->vd.name, sizeof(cap->driver));
+ 
+ 	dbg("%s(devname : %s)\n", __func__, cap->driver);
+-	strncpy(cap->card, core->pdev->name, sizeof(cap->card) - 1);
++	strlcpy(cap->card, video->vd.name, sizeof(cap->card));
+ 	cap->bus_info[0] = 0;
+ 	cap->version = KERNEL_VERSION(1, 0, 0);
+ 	cap->capabilities = V4L2_CAP_STREAMING
+--- a/drivers/media/platform/exynos/fimc-is2/fimc-is-video-vra.c
++++ b/drivers/media/platform/exynos/fimc-is2/fimc-is-video-vra.c
+@@ -207,11 +207,14 @@
+ static int fimc_is_vra_video_querycap(struct file *file, void *fh,
+ 					struct v4l2_capability *cap)
+ {
+-	struct fimc_is_core *core = video_drvdata(file);
+-
+-	strncpy(cap->driver, core->pdev->name, sizeof(cap->driver) - 1);
+-
+-	strncpy(cap->card, core->pdev->name, sizeof(cap->card) - 1);
++	struct fimc_is_video *video = video_drvdata(file);
++
++	if (!video)
++		return -EINVAL;
++
++	strlcpy(cap->driver, video->vd.name, sizeof(cap->driver));
++
++	strlcpy(cap->card, video->vd.name, sizeof(cap->card));
+ 	cap->bus_info[0] = 0;
+ 	cap->version = KERNEL_VERSION(1, 0, 0);
+ 	cap->capabilities = V4L2_CAP_STREAMING
