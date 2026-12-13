@@ -33,7 +33,7 @@ hciattach_process_lock = threading.Lock()
 rfkill_ignore = False;
 rfkill_ignore_lock = threading.Lock()
 
-hciattach_args = ["hciattach", "-n", "-f", "/vendor/firmware", "-t", "20", "ttySAC1", "bcm43xx", "921600", "flow", "nosleep"]
+hciattach_args = ["hciattach", "-n", "-f", "/vendor/firmware", "-t", "20", "ttySAC1", "bcm43xx", "3000000", "flow", "nosleep"]
 
 macaddr_file_path = pathlib.Path("/efs/bluetooth/bt_addr")
 if macaddr_file_path.exists():
