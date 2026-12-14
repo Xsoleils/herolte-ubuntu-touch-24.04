@@ -42,4 +42,5 @@
 - **Binder & Ashmem:** `/dev/binder`, `/dev/hwbinder`, `/dev/vndbinder`, `/dev/anbox-{binder,hwbinder,vndbinder}`, and `/dev/ashmem` all present (`CONFIG_ASHMEM=y`).
 - **Cgroups:** `cgroup v1` (`/sys/fs/cgroup`).
 - **CPU Hotplug:** `cpu0..5` online (`interactive`); `cpu6..7` parked (`online=0`) at idle per Exynos 8890 big.LITTLE hotplug policy.
+- **Cellular / RIL (`G930FXXS8ETCA`, `/ril_0`):** Live SIM verified — `pinUnlock`, `carrierInfo` (`Status: registered`, `Technology: lte`, cosmetic `Strength: 0` indicator), `dataConnection` (`rmnet1` `3/3` ICMP to `1.1.1.1`, `0%` loss, `63.7 ms` min RTT), `sms`, and `voiceCall` (`RIL cause 16` normal clearing).
 - **Observed failed systemd units:** `systemd-machine-id-commit.service` and `systemd-remount-fs.service` (expected on read-only Halium rootfs); `systemd-suspend.service` (`EBUSY` only when USB cable wakelock held; hardware `mem` deep sleep verified 5/5 unplugged); user unit `mtp-server.service` (`start-limit-hit` after clean exit `0` on USB disconnect).
