@@ -22,7 +22,8 @@ jobs:
           python3 -W error::SyntaxWarning -m py_compile \
             patches/overlay_template/system/usr/libexec/lxc-android-config/device-hacks.d/hciattach_manager_udev.py \
             tools/repack_boot.py \
-            tools/adb_aio_stress_test.py
+            tools/adb_aio_stress_test.py \
+            tools/adb_aio_race_test.py
 
       - name: Run repack_boot.py self-test
         run: python3 tools/repack_boot.py --self-test
@@ -58,3 +59,4 @@ jobs:
         run: |
           git apply --stat upstream-issues/0001-Fix-Ubuntu-24.04-udev-Android-IDs-and-Python-3.12-Sy.patch
           git apply --stat patches/kernel/0002-kernel-f_fs-backport-aio-support.patch
+          git apply --stat patches/kernel/0003-media-exynos-fimc-is2-fix-vidioc_querycap-type-confusion.patch
