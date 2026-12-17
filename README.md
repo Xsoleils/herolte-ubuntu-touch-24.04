@@ -9,28 +9,6 @@
 
 ---
 
-## System Stack & Intervention Map
-
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│ Ubuntu Touch 24.04-1.x (Noble) · Lomiri · Morph Browser · Camera · MTP  │
-│  ↳ apparmor-easyprof-ubuntu!67 · lomiri-camera-app!251 · libertine!151  │
-│  ↳ pulseaudio!25 (BlueZ5 SIGABRT) · mtp!5 (init return + RestartSec)    │
-├─────────────────────────────────────────────────────────────────────────┤
-│ Halium 11 Adaptation · LXC 5.0 · libhybris · oFono · sensorfwd · BlueZ  │
-│  ↳ samsung-exynos8890!2 (udev/Py3.12), !4 (host lshal), !5 (BT 3 Mbps)  │
-│  ↳ lxc-android-config#57 (AppArmor 4.0 userns root cause isolated)      │
-├─────────────────────────────────────────────────────────────────────────┤
-│ Linux 3.18.140 (Exynos 8890 ARM64, CONFIG_ARM64_PAN=y, GCC 4.9)         │
-│  ↳ kernel!1 & !2 (FunctionFS AIO + USER_DS + eps_lock cancel hardening) │
-│  ↳ kernel!3 (5-file Exynos FIMC-IS2 V4L2 video_drvdata panic fix)       │
-├─────────────────────────────────────────────────────────────────────────┤
-│ Samsung Galaxy S7 (SM-G930F / herolte) · Exynos 8890 · 4 GB RAM · BCM4359│
-└─────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
 ## Upstream Contributions (`6` Merged · `6` Open)
 
 ### Merged Upstream (`@NotKit`)
